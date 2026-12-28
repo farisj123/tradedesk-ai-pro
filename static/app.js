@@ -1,65 +1,192 @@
-const $=s=>document.querySelector(s);
-async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});
- const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||r.status); return d;}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function bars(title,rows){return `<div class="card"><h3>${esc(title)}</h3>`+rows.map(r=>
- `<div class="row"><span>${esc(r.label)}</span><b>${r.count} (${r.pct}%)</b></div>
-  <div class="bar"><i style="width:${r.pct}%"></i></div>`).join('')+'</div>';}
-async function load(){
- try{const d=await api('/api/dashboard'),a=d.analytics;
-  $('#kpis').innerHTML=[['Sample tickets',a.total],['SLA breach',a.sla_breach_pct+'%'],
-   ['Avg resolution',a.avg_resolution_hours+'h'],['Reopen rate',a.reopen_pct+'%'],
-   ['Satisfaction',a.avg_satisfaction+'/5']].map(([k,v])=>
-   `<div class="card"><div class="big">${esc(v)}</div>${esc(k)}</div>`).join('');
-  $('#charts').innerHTML=bars('By category',a.by_category)+bars('By queue',a.by_queue)+
-   bars('By priority',a.by_priority)+bars('By channel',a.by_channel);
-  const max=Math.max(...a.trend.map(t=>t.count),1);
-  $('#trend').innerHTML=a.trend.map(t=>`<i title="${esc(t.day)}: ${t.count}" style="height:${100*t.count/max}%"></i>`).join('');
-  $('#forecast').textContent='Forecast: '+JSON.stringify(d.forecast);
-  $('#modelCards').innerHTML=Object.entries(d.models).map(([k,v])=>
-   `<div class="card"><h3>${esc(k)} model</h3><div class="big">${v.accuracy_pct}%</div>
-    hold-out accuracy · train ${v.train_rows} · test ${v.test_rows} (sample)</div>`).join('');
-  $('#datasetList').innerHTML=d.datasets.map(x=>`<div class="card"><h3>${esc(x.name)}</h3>
-   <p>${esc(x.author)} · ${esc(x.licence)}</p><p>${esc(x.use)}</p>
-   <a href="${esc(x.url)}" rel="noopener">Kaggle dataset</a></div>`).join('');
- }catch(e){$('#charts').textContent=e.message;}
- try{const me=await api('/api/me');
-  $('#me').textContent=me.user?`Signed in as ${me.user.name} (${me.user.role})`:'Not signed in — dashboard is public sample data.';
-  $('#signoutBtn').hidden=!me.user;
-  if(me.user){const t=await api('/api/tickets');
-   $('#ticketList').innerHTML=t.tickets.length?t.tickets.map(x=>
-    `<div class="card"><b>#${x.id} ${esc(x.title)}</b><br>${esc(x.category)} → ${esc(x.queue)} ·
-     ${esc(x.priority)} · SLA risk ${x.sla_risk}/100 · ${esc(x.status)}
-     ${['Resolved','Closed'].includes(x.status)?'':`<button data-ticket="${x.id}">Mark Triaged</button>`}</div>`).join('')
-    :'No saved tickets yet.';
-   document.querySelectorAll('[data-ticket]').forEach(b=>b.onclick=async()=>{
-    await api('/api/tickets/status',{method:'POST',body:JSON.stringify({ticket_id:+b.dataset.ticket,status:'Triaged'})});load();});
-  }
- }catch(e){}
+const $ = s => document.querySelector(s);
+async function api(path, opts = {}) {
+  const r = await fetch(path, {headers: {'Content-Type': 'application/json'}, ...opts});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || ('Request failed (' + r.status + ')'));
+  return d;
 }
-function formData(f){return Object.fromEntries(new FormData(f).entries());}
-$('#classifyForm').onsubmit=async e=>{e.preventDefault();
- try{$('#classifyOut').textContent=JSON.stringify((await api('/api/classify',
-  {method:'POST',body:JSON.stringify(formData(e.target))})).result,null,2);}
- catch(err){$('#classifyOut').textContent=err.message;}};
-$('#saveBtn').onclick=async()=>{const d=formData($('#classifyForm'));
- try{const r=await api('/api/tickets',{method:'POST',body:JSON.stringify(d)});
-  $('#classifyOut').textContent=r.message+'\n'+JSON.stringify(r.assessment,null,2);load();}
- catch(err){$('#classifyOut').textContent=err.message;}};
-for(const [id,path] of [['#signupForm','/api/signup'],['#signinForm','/api/signin'],
- ['#forgotForm','/api/forgot'],['#resetForm','/api/reset']]){
- $(id).onsubmit=async e=>{e.preventDefault();
-  try{$('#authOut').textContent=(await api(path,{method:'POST',
-   body:JSON.stringify(formData(e.target))})).message;load();}
-  catch(err){$('#authOut').textContent=err.message;}};}
-$('#signoutBtn').onclick=async()=>{await api('/api/signout',{method:'POST',body:'{}'});load();};
-$('#signinBtn').onclick=()=>$('#auth').scrollIntoView();
-$('#signupBtn').onclick=()=>$('#auth').scrollIntoView();
-$('#reportBtn').onclick=async()=>{try{$('#reportOut').textContent=
- JSON.stringify((await api('/api/report')).report,null,2);}
- catch(err){$('#reportOut').textContent=err.message;}};
-$('#chatForm').onsubmit=async e=>{e.preventDefault();
- try{$('#chatOut').textContent=(await api('/api/chat',
-  {method:'POST',body:JSON.stringify(formData(e.target))})).answer;}
- catch(err){$('#chatOut').textContent=err.message;}};
+const esc = s => String(s).replace(/[&<>"']/g,
+  c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+function bars(title, rows) {
+  const max = Math.max(...rows.map(r => r.count), 1);
+  return `<div class="card"><h3>${esc(title)}</h3><div class="chart-rows">` + rows.map(r =>
+    `<div><div class="row"><span class="row-label">${esc(r.label)}</span>` +
+    `<b>${r.count} · ${r.pct}%</b></div>` +
+    `<div class="bar" aria-hidden="true"><i style="width:${Math.max(3, 100 * r.count / max)}%"></i></div></div>`
+  ).join('') + '</div></div>';
+}
+
+function forecastHtml(f) {
+  const days = Object.keys(f).find(k => k.startsWith('expected_tickets_next_'));
+  const n = days ? days.replace('expected_tickets_next_', '').replace('_days', '') : '7';
+  return `<strong>Next ${esc(n)} days (estimate):</strong> ` +
+    `${esc(f[days])} tickets expected, about ${esc(f.expected_critical)} critical. ` +
+    `<span class="muted">${esc(f.note || '')}</span>`;
+}
+
+function priorityPill(label) {
+  return `<span class="pill pill-${esc(String(label).toLowerCase())}">${esc(label)}</span>`;
+}
+
+function classifyHtml(r, message) {
+  const riskClass = r.sla_risk >= 70 ? 'risk-high' : r.sla_risk >= 45 ? 'risk-med' : '';
+  const tile = (name, m) =>
+    `<div class="result-tile"><small>${name}</small><strong>${esc(m.label)}</strong>` +
+    `<span class="conf">${esc(m.confidence)}% confidence</span></div>`;
+  return (message ? `<p class="notice">${esc(message)}</p>` : '') +
+    `<h3>Classification result</h3><div class="result-grid">` +
+    tile('Category', r.category) + tile('Queue', r.queue) +
+    `<div class="result-tile"><small>Priority</small><strong>${priorityPill(r.priority.label)}</strong>` +
+    `<span class="conf">${esc(r.priority.confidence)}% confidence</span></div></div>` +
+    `<p><strong>SLA risk: ${esc(r.sla_risk)}/100</strong> · respond within ` +
+    `${esc(r.sla_target_hours)}h · channel ${esc(r.channel)}</p>` +
+    `<div class="meter" aria-hidden="true"><i class="${riskClass}" style="width:${esc(r.sla_risk)}%"></i></div>` +
+    `<h3>Why</h3><ul class="result-list">` +
+    r.reasons.map(x => `<li>${esc(x)}</li>`).join('') + `</ul>` +
+    `<h3>Next steps</h3><ol class="result-list">` +
+    r.next_steps.map(x => `<li>${esc(x)}</li>`).join('') + `</ol>`;
+}
+
+function reportHtml(rep) {
+  const a = rep.analytics;
+  return `<div class="notice"><strong>Report ready.</strong> ${esc(a.total)} sample tickets · ` +
+    `SLA breach ${esc(a.sla_breach_pct)}% · average resolution ${esc(a.avg_resolution_hours)}h · ` +
+    `reopen ${esc(a.reopen_pct)}% · satisfaction ${esc(a.avg_satisfaction)}/5.<br>` +
+    forecastHtml(rep.forecast) +
+    `<br><span class="muted">Dataset attribution is included in the CSV export. ` +
+    `Sample metrics only.</span></div>`;
+}
+
+async function load() {
+  try {
+    const d = await api('/api/dashboard'), a = d.analytics;
+    $('#kpis').innerHTML = [
+      ['Sample tickets analysed', a.total],
+      ['SLA breach', a.sla_breach_pct + '%'],
+      ['Avg resolution', a.avg_resolution_hours + 'h'],
+      ['Reopen rate', a.reopen_pct + '%'],
+      ['Satisfaction', a.avg_satisfaction + '/5'],
+    ].map(([k, v]) =>
+      `<div class="kpi"><span class="big">${esc(v)}</span>` +
+      `<span class="kpi-label">${esc(k)}</span></div>`).join('');
+    $('#charts').innerHTML =
+      bars('Tickets by category', a.by_category) +
+      bars('Tickets by queue', a.by_queue) +
+      bars('Tickets by priority', a.by_priority) +
+      bars('Tickets by channel', a.by_channel);
+    const max = Math.max(...a.trend.map(t => t.count), 1);
+    $('#trend').innerHTML = a.trend.map(t =>
+      `<i title="${esc(t.day)}: ${esc(t.count)} tickets" ` +
+      `style="height:${Math.max(4, 100 * t.count / max)}%"></i>`).join('');
+    $('#forecast').innerHTML = forecastHtml(d.forecast);
+    $('#topRisks').innerHTML = (a.top_risks || []).map(r =>
+      `<div class="risk-row"><span>${esc(r.category)}</span>` +
+      `<span class="risk-count">${esc(r.breaches)} breaches</span></div>`).join('')
+      || '<p class="muted">No SLA breaches in the sample.</p>';
+    const names = {category: 'Category model', queue: 'Queue model', priority: 'Priority model'};
+    $('#modelCards').innerHTML = Object.entries(d.models).map(([k, v]) =>
+      `<div class="card model-card"><h3>${esc(names[k] || k)}</h3>` +
+      `<span class="big">${esc(v.accuracy_pct)}%</span>` +
+      `<p class="muted">Hold-out accuracy · trained on ${esc(v.train_rows)} · ` +
+      `tested on ${esc(v.test_rows)} sample tickets</p></div>`).join('');
+    $('#datasetList').innerHTML = d.datasets.map(x =>
+      `<div class="card dataset-card"><h3>${esc(x.name)}</h3>` +
+      `<p><span class="licence">${esc(x.licence)}</span> · ${esc(x.author)}</p>` +
+      `<p class="muted">${esc(x.use)}</p>` +
+      `<a href="${esc(x.url)}" rel="noopener noreferrer">View on Kaggle</a></div>`).join('');
+  } catch (e) {
+    $('#charts').innerHTML = `<p class="error">Dashboard could not load: ${esc(e.message)}</p>`;
+  }
+  try {
+    const me = await api('/api/me');
+    $('#me').textContent = me.user
+      ? `Signed in as ${me.user.name} (${me.user.role}).`
+      : 'Not signed in — the dashboard uses public sample data.';
+    $('#signoutBtn').hidden = !me.user;
+    $('#signinBtn').hidden = !!me.user;
+    $('#signupBtn').hidden = !!me.user;
+    if (me.user) {
+      const t = await api('/api/tickets');
+      $('#ticketList').innerHTML = t.tickets.length ? t.tickets.map(x =>
+        `<div class="card ticket-card"><div class="ticket-top">` +
+        `<strong>#${esc(x.id)} ${esc(x.title)}</strong>${priorityPill(x.priority)}</div>` +
+        `<p class="ticket-meta">${esc(x.category)} → ${esc(x.queue)} · ` +
+        `SLA risk ${esc(x.sla_risk)}/100 · status <strong>${esc(x.status)}</strong></p>` +
+        (['Resolved', 'Closed'].includes(x.status)
+          ? '<p class="muted small">Completed — no further actions.</p>'
+          : `<div class="form-actions"><button class="btn btn-outline" type="button" ` +
+            `data-ticket="${esc(x.id)}">Mark triaged</button></div>`) +
+        `</div>`).join('')
+        : '<p class="muted">No saved tickets yet. Classify a ticket above and save it.</p>';
+      document.querySelectorAll('[data-ticket]').forEach(b => b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await api('/api/tickets/status', {method: 'POST',
+            body: JSON.stringify({ticket_id: +b.dataset.ticket, status: 'Triaged'})});
+          load();
+        } catch (err) { b.disabled = false; $('#ticketList').insertAdjacentHTML(
+          'afterbegin', `<p class="error">${esc(err.message)}</p>`); }
+      });
+    } else {
+      $('#ticketList').innerHTML = '<p class="muted">Sign in to see saved tickets.</p>';
+    }
+  } catch (e) { /* account status is non-blocking */ }
+}
+
+const formData = f => Object.fromEntries(new FormData(f).entries());
+
+$('#classifyForm').onsubmit = async e => {
+  e.preventDefault();
+  $('#classifyOut').innerHTML = '<p class="muted">Classifying…</p>';
+  try {
+    const r = await api('/api/classify',
+      {method: 'POST', body: JSON.stringify(formData(e.target))});
+    $('#classifyOut').innerHTML = classifyHtml(r.result);
+  } catch (err) {
+    $('#classifyOut').innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  }
+};
+$('#saveBtn').onclick = async () => {
+  $('#classifyOut').innerHTML = '<p class="muted">Saving…</p>';
+  try {
+    const r = await api('/api/tickets',
+      {method: 'POST', body: JSON.stringify(formData($('#classifyForm')))});
+    $('#classifyOut').innerHTML = classifyHtml(r.assessment, r.message);
+    load();
+  } catch (err) {
+    $('#classifyOut').innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  }
+};
+for (const [id, path] of [['#signupForm', '/api/signup'], ['#signinForm', '/api/signin'],
+                          ['#forgotForm', '/api/forgot'], ['#resetForm', '/api/reset']]) {
+  $(id).onsubmit = async e => {
+    e.preventDefault();
+    try {
+      $('#authOut').textContent =
+        (await api(path, {method: 'POST', body: JSON.stringify(formData(e.target))})).message;
+      load();
+    } catch (err) { $('#authOut').textContent = err.message; }
+  };
+}
+$('#signoutBtn').onclick = async () => {
+  await api('/api/signout', {method: 'POST', body: '{}'}); load();
+};
+$('#signinBtn').onclick = () => $('#auth').scrollIntoView({behavior: 'smooth'});
+$('#signupBtn').onclick = () => $('#auth').scrollIntoView({behavior: 'smooth'});
+$('#reportBtn').onclick = async () => {
+  $('#reportOut').innerHTML = '<p class="muted">Preparing report…</p>';
+  try {
+    $('#reportOut').innerHTML = reportHtml((await api('/api/report')).report);
+  } catch (err) {
+    $('#reportOut').innerHTML = `<p class="error">${esc(err.message)}</p>`;
+  }
+};
+$('#chatForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    $('#chatOut').textContent =
+      (await api('/api/chat', {method: 'POST', body: JSON.stringify(formData(e.target))})).answer;
+  } catch (err) { $('#chatOut').textContent = err.message; }
+};
 load();

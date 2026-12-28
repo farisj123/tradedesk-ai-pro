@@ -21,8 +21,15 @@ sample. No Kaggle rows, real customers or personal data are included.
 Download the full licensed datasets from Kaggle with your own account to retrain.
 
 ## Features
+- Professional mobile-first UI structured around the five IT management
+  activities: IT Planning, Solution Delivery, IT Operations,
+  Security & Resilience and Continual Improvement — each lane shows its
+  flow steps, outcome (alignment / delivery / support / readiness / value)
+  and where that activity lives in TradeDesk
 - Dashboard: KPIs, category/queue/priority/channel bars, trend, forecast, top SLA risks
 - Models: pure-Python centroid text classifiers, confidence + alternatives, hold-out accuracy
+- Human-readable classify results (confidence tiles, SLA risk meter, reasons,
+  next steps) and report summaries — no raw JSON in the interface
 - Classify & save tickets; status flow New → Triaged → In Progress → Resolved/Closed
 - Reports: signed-in JSON report and CSV download; chatbot (never asks for passwords)
 - Auth: sign-up/sign-in/forgot/reset, already-registered guard, demo accounts labelled

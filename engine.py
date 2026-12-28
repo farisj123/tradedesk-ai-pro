@@ -168,9 +168,10 @@ def analytics(rows=None):
 
 def forecast(rows=None, days=7):
     a = analytics(rows); daily = a["total"] / max(len(a["trend"]), 1)
+    critical_pct = next((r["pct"] for r in a["by_priority"]
+                         if r["label"] == "Critical"), 0)
     return {"expected_tickets_next_%d_days" % days: round(daily * days),
-            "expected_critical": round(daily * days * a["by_priority"][0]["pct"] / 100)
-            if a["by_priority"] else 0,
+            "expected_critical": round(daily * days * critical_pct / 100),
             "note": "Estimate from sample trend only — not a promise."}
 
 def report_csv(rows=None):

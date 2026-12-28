@@ -1,67 +1,331 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TradeDesk AI Pro — Kaggle IT Helpdesk Analytics</title>
-<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/logo.svg">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css"></head>
-<body><header><a class="brand" href="/"><img src="/logo.svg" alt="TradeDesk AI Pro logo" width="44" height="44">
-<span>TradeDesk AI Pro</span></a>
-<nav><a href="#dashboard">Dashboard</a><a href="#classify">Classify</a><a href="#models">Models</a>
-<a href="#datasets">Datasets</a><a href="/privacy">Privacy</a>
-<button id="signinBtn">Sign in</button><button id="signupBtn">Sign up</button>
-<button id="signoutBtn" hidden>Sign out</button></nav></header>
-<main>
-<section class="hero"><img src="/logo.svg" alt="" width="96" height="96">
-<h1>See every helpdesk ticket clearly.</h1>
-<p>Big dashboard analytics, three explainable AI models and exportable reports,
-built on licensed Kaggle dataset schemas. Bundled rows are labelled synthetic sample data.</p>
-<p id="me" role="status"></p><div id="kpis" class="kpis"></div></section>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TradeDesk AI Pro — professional ITSM analytics, explainable ticket classification and reports, built on licensed Kaggle dataset schemas with labelled sample data.">
+<meta name="theme-color" content="#0b2a4a">
+<title>TradeDesk AI Pro — ITSM Analytics &amp; AI Ticket Triage</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="TradeDesk AI Pro home">
+      <img src="/logo.svg" alt="" width="42" height="42">
+      <span class="brand-text"><strong>TradeDesk AI Pro</strong><small>ITSM analytics · AI triage</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="signinBtn" class="btn btn-ghost" type="button">Sign in</button>
+      <button id="signupBtn" class="btn btn-primary" type="button">Sign up</button>
+      <button id="signoutBtn" class="btn btn-ghost" type="button" hidden>Sign out</button>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#itsm">ITSM model</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#classify">Classify</a>
+    <a href="#models">Models &amp; reports</a>
+    <a href="#tickets">My tickets</a>
+    <a href="#datasets">Datasets</a>
+    <a href="#assistant">Assistant</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</header>
 
-<section id="dashboard"><h2>Analytics dashboard</h2><div id="charts" class="grid"></div>
-<h3>Ticket volume trend (sample)</h3><div id="trend" class="trend"></div>
-<p id="forecast"></p></section>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">IT service management, measured</p>
+      <h1 id="hero-title">See every helpdesk ticket clearly.</h1>
+      <p class="lede">Plan demand, triage incidents with explainable AI, protect the service,
+      and prove improvement — one professional dashboard for the whole ITSM lifecycle.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#dashboard">View dashboard</a>
+        <a class="btn btn-outline btn-lg" href="#classify">Classify a ticket</a>
+      </div>
+      <ul class="trust">
+        <li>Licensed Kaggle schemas</li>
+        <li>Labelled sample data</li>
+        <li>Scored locally — no external AI</li>
+        <li>Privacy by design</li>
+      </ul>
+      <p id="me" class="me" role="status">Loading account status…</p>
+    </div>
+    <div class="hero-panel" aria-label="Service snapshot">
+      <div class="hero-panel-head">
+        <img src="/logo.svg" alt="" width="36" height="36">
+        <div><strong>Service snapshot</strong><small>Sample data · updated from the live API</small></div>
+        <span class="live-dot" aria-hidden="true"></span>
+      </div>
+      <div id="kpis" class="kpis" aria-live="polite">
+        <div class="kpi skeleton">Loading metrics…</div>
+      </div>
+    </div>
+  </section>
 
-<section id="classify"><h2>Classify a ticket</h2>
-<form id="classifyForm"><label>Ticket title <input name="title" required maxlength="300"
-placeholder="e.g. VPN drops for whole team"></label>
-<label>Channel <select name="channel"><option>Portal</option><option>Email</option>
-<option>Chat</option><option>Phone</option><option>Walk-up</option></select></label>
-<label>Impact <select name="impact"><option value="person">One person</option>
-<option value="team" selected>Team</option><option value="organisation">Organisation</option></select></label>
-<button>Classify</button> <button type="button" id="saveBtn">Classify &amp; save (sign in)</button></form>
-<pre id="classifyOut" aria-live="polite"></pre></section>
+  <!-- ITSM operating model: original layout of the five IT management activities -->
+  <section id="itsm" class="section" aria-labelledby="itsm-title">
+    <div class="section-head">
+      <p class="eyebrow">Operating model</p>
+      <h2 id="itsm-title">Five IT management activities</h2>
+      <p>Every TradeDesk feature maps to one activity, from demand to measured results.
+      Follow a lane left to right: input, steps, outcome.</p>
+    </div>
 
-<section id="models"><h2>Models &amp; reports</h2><div id="modelCards" class="grid"></div>
-<p><button id="reportBtn">View report (sign in)</button>
-<a class="btn" href="/api/report.csv">Download CSV report (sign in)</a></p>
-<pre id="reportOut"></pre></section>
+    <div class="lanes">
+      <article class="lane lane-planning">
+        <div class="lane-head"><span class="lane-no" aria-hidden="true">1</span>
+          <h3>IT Planning</h3><span class="outcome">Outcome · alignment</span></div>
+        <ol class="flow">
+          <li><strong>Demand</strong><small>ticket volume</small></li>
+          <li><strong>Assess value</strong><small>category &amp; channel mix</small></li>
+          <li><strong>Rank investments</strong><small>cost &amp; risk</small></li>
+          <li><strong>Fund initiatives</strong><small>capacity first</small></li>
+          <li class="flow-end"><strong>IT roadmap</strong><small>forecast below</small></li>
+        </ol>
+        <p class="lane-link">In TradeDesk: <a href="#dashboard">volume trend &amp; 7-day forecast</a></p>
+      </article>
 
-<section id="tickets"><h2>My saved tickets</h2><div id="ticketList">Sign in to see saved tickets.</div></section>
+      <article class="lane lane-delivery">
+        <div class="lane-head"><span class="lane-no" aria-hidden="true">2</span>
+          <h3>Solution Delivery</h3><span class="outcome">Outcome · delivery</span></div>
+        <ol class="flow">
+          <li><strong>Requirements</strong><small>queue &amp; priority</small></li>
+          <li><strong>Design solution</strong><small>routing rules</small></li>
+          <li><strong>Build &amp; test</strong><small>hold-out metrics</small></li>
+          <li><strong>Deploy release</strong><small>release gates</small></li>
+          <li class="flow-end"><strong>Live service</strong><small>tested before launch</small></li>
+        </ol>
+        <p class="lane-link">In TradeDesk: <a href="#models">three explainable models</a></p>
+      </article>
 
-<section id="datasets"><h2>Kaggle datasets &amp; licences</h2><div id="datasetList" class="grid"></div>
-<p>Attribution is kept in the app, README and reports. No Kaggle rows or real customer data are bundled;
-sample rows are original synthetic data in the same schemas. Download the licensed datasets from Kaggle
-with your own account to retrain on full data.</p></section>
+      <article class="lane lane-operations">
+        <div class="lane-head"><span class="lane-no" aria-hidden="true">3</span>
+          <h3>IT Operations</h3><span class="outcome">Outcome · support</span></div>
+        <ol class="flow">
+          <li><strong>Incidents</strong><small>new tickets</small></li>
+          <li><strong>Assess impact</strong><small>SLA risk score</small></li>
+          <li><strong>Restore service</strong><small>runbooks &amp; routing</small></li>
+          <li><strong>Verify recovery</strong><small>status flow</small></li>
+          <li class="flow-end"><strong>Closed incident</strong><small>no reopen</small></li>
+        </ol>
+        <p class="lane-link">In TradeDesk: <a href="#classify">classify &amp; save a ticket</a></p>
+      </article>
 
-<section id="auth"><h2>Account</h2>
-<form id="signupForm"><h3>Sign up</h3><input name="name" placeholder="Name" required>
-<input name="email" type="email" placeholder="Email" required>
-<input name="password" type="password" placeholder="Password (8+)" required minlength="8">
-<button>Create account</button></form>
-<form id="signinForm"><h3>Sign in</h3><input name="email" type="email" placeholder="Email" required>
-<input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
-<form id="forgotForm"><h3>Forgot password</h3><input name="email" type="email" placeholder="Registered email" required>
-<button>Send reset code</button></form>
-<form id="resetForm"><h3>Reset password</h3><input name="email" type="email" placeholder="Email" required>
-<input name="code" placeholder="Reset code" required>
-<input name="password" type="password" placeholder="New password (8+)" required minlength="8">
-<button>Reset</button></form>
-<p>Demo (labelled): demo@tradedeskai.app / DemoUser2026! · admin@tradedeskai.app / DemoAdmin2026!</p>
-<pre id="authOut" aria-live="polite"></pre></section>
+      <article class="lane lane-security">
+        <div class="lane-head"><span class="lane-no" aria-hidden="true">4</span>
+          <h3>Security &amp; Resilience</h3><span class="outcome">Outcome · readiness</span></div>
+        <ol class="flow">
+          <li><strong>Assets</strong><small>accounts &amp; data</small></li>
+          <li><strong>Assess exposure</strong><small>sensitive-data guard</small></li>
+          <li><strong>Apply controls</strong><small>hashed passwords</small></li>
+          <li><strong>Test recovery</strong><small>reset codes · RTO/RPO</small></li>
+          <li class="flow-end"><strong>Readiness report</strong><small>audit, admin-only</small></li>
+        </ol>
+        <p class="lane-link">In TradeDesk: <a href="/privacy">privacy &amp; security controls</a></p>
+      </article>
 
-<section id="chat"><h2>Assistant</h2><form id="chatForm">
-<input name="message" placeholder="Ask about datasets, models, SLA…" required><button>Ask</button></form>
-<pre id="chatOut"></pre></section>
+      <article class="lane lane-improvement">
+        <div class="lane-head"><span class="lane-no" aria-hidden="true">5</span>
+          <h3>Continual Improvement</h3><span class="outcome">Outcome · value</span></div>
+        <ol class="flow">
+          <li><strong>Metrics</strong><small>SLA · reopen · CSAT</small></li>
+          <li><strong>Find gaps</strong><small>user feedback</small></li>
+          <li><strong>Make changes</strong><small>retrain &amp; reroute</small></li>
+          <li><strong>Measure impact</strong><small>before / after</small></li>
+          <li class="flow-end"><strong>Measured results</strong><small>JSON &amp; CSV reports</small></li>
+        </ol>
+        <p class="lane-link">In TradeDesk: <a href="#models">exportable reports</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+    <div class="section-head">
+      <p class="eyebrow">IT Planning · Continual Improvement</p>
+      <h2 id="dashboard-title">Analytics dashboard</h2>
+      <p>Sample ticket mix across category, queue, priority and channel. Bars are scaled
+      within each chart; labels show count and share.</p>
+    </div>
+    <div id="charts" class="grid grid-2" aria-live="polite"></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Ticket volume trend <span class="tag">sample</span></h3>
+        <div id="trend" class="trend" role="img" aria-label="Bar chart of sample tickets per day"></div>
+        <div class="trend-axis"><span>Day 1</span><span>Day 28</span></div>
+        <div id="forecast" class="forecast"></div>
+      </div>
+      <div class="card">
+        <h3>Top SLA risks</h3>
+        <p class="muted">Categories with the most sample SLA breaches — fix these first.</p>
+        <div id="topRisks"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classify -->
+  <section id="classify" class="section" aria-labelledby="classify-title">
+    <div class="section-head">
+      <p class="eyebrow">IT Operations</p>
+      <h2 id="classify-title">Classify a ticket</h2>
+      <p>Instant category, queue and priority from three explainable models, with an SLA
+      risk score and next steps. Classification stores nothing; saving needs sign-in.
+      Never include passwords, codes, phone or bank details.</p>
+    </div>
+    <div class="split">
+      <form id="classifyForm" class="card form-card">
+        <label>Ticket title
+          <input name="title" required maxlength="300" autocomplete="off"
+                 placeholder="e.g. VPN drops for whole team">
+        </label>
+        <div class="form-row">
+          <label>Channel
+            <select name="channel">
+              <option>Portal</option><option>Email</option><option>Chat</option>
+              <option>Phone</option><option>Walk-up</option>
+            </select>
+          </label>
+          <label>Impact
+            <select name="impact">
+              <option value="person">One person</option>
+              <option value="team" selected>Team</option>
+              <option value="organisation">Organisation</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Classify</button>
+          <button class="btn btn-outline" type="button" id="saveBtn">Classify &amp; save</button>
+        </div>
+        <p class="muted small">Saving adds the ticket to “My tickets” with a status flow.</p>
+      </form>
+      <div id="classifyOut" class="card result-card" aria-live="polite">
+        <p class="muted">Your classification will appear here — category, queue, priority,
+        confidence, SLA risk and next steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Models & reports -->
+  <section id="models" class="section" aria-labelledby="models-title">
+    <div class="section-head">
+      <p class="eyebrow">Solution Delivery · Continual Improvement</p>
+      <h2 id="models-title">Models &amp; reports</h2>
+      <p>Hold-out accuracy on the labelled sample set — sample metrics only, not a
+      production claim. Reports need sign-in.</p>
+    </div>
+    <div id="modelCards" class="grid grid-3"></div>
+    <div class="card report-card">
+      <div>
+        <h3>Service report</h3>
+        <p class="muted">Analytics, model metrics, forecast and dataset attribution.</p>
+      </div>
+      <div class="form-actions">
+        <button id="reportBtn" class="btn btn-primary" type="button">View report</button>
+        <a class="btn btn-outline" href="/api/report.csv">Download CSV</a>
+      </div>
+      <div id="reportOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Tickets -->
+  <section id="tickets" class="section" aria-labelledby="tickets-title">
+    <div class="section-head">
+      <p class="eyebrow">IT Operations</p>
+      <h2 id="tickets-title">My saved tickets</h2>
+      <p>Only you — or an admin/agent — can see your saved tickets. Resolved and closed
+      tickets offer no further actions.</p>
+    </div>
+    <div id="ticketList" class="ticket-list">
+      <p class="muted">Sign in to see saved tickets.</p>
+    </div>
+  </section>
+
+  <!-- Datasets -->
+  <section id="datasets" class="section" aria-labelledby="datasets-title">
+    <div class="section-head">
+      <p class="eyebrow">Data &amp; licences</p>
+      <h2 id="datasets-title">Kaggle datasets</h2>
+      <p>Attribution is kept in the app, README and reports. No Kaggle rows or real
+      customer data are bundled; sample rows are original synthetic data in the same
+      schemas. Download the licensed datasets from Kaggle with your own account to
+      retrain on full data.</p>
+    </div>
+    <div id="datasetList" class="grid grid-3"></div>
+  </section>
+
+  <!-- Account -->
+  <section id="auth" class="section" aria-labelledby="auth-title">
+    <div class="section-head">
+      <p class="eyebrow">Security &amp; Resilience</p>
+      <h2 id="auth-title">Account</h2>
+      <p>Passwords are PBKDF2-hashed and reset codes are hashed and expire in
+      15 minutes. Recovery email goes only to your registered address.</p>
+    </div>
+    <div class="grid grid-2">
+      <form id="signupForm" class="card form-card">
+        <h3>Create account</h3>
+        <label>Name <input name="name" placeholder="Your name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Password <input name="password" type="password" placeholder="8+ characters" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn btn-primary" type="submit">Create account</button>
+      </form>
+      <form id="signinForm" class="card form-card">
+        <h3>Sign in</h3>
+        <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Password <input name="password" type="password" placeholder="Your password" required autocomplete="current-password"></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="muted small">Already registered? Sign in here — do not register again.</p>
+      </form>
+      <form id="forgotForm" class="card form-card">
+        <h3>Forgot password</h3>
+        <label>Registered email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <button class="btn btn-outline" type="submit">Send reset code</button>
+      </form>
+      <form id="resetForm" class="card form-card">
+        <h3>Reset password</h3>
+        <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Reset code <input name="code" placeholder="6-digit code" required autocomplete="one-time-code" inputmode="numeric"></label>
+        <label>New password <input name="password" type="password" placeholder="8+ characters" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn btn-outline" type="submit">Reset password</button>
+      </form>
+    </div>
+    <p class="demo-note">Demo accounts (labelled demo data):
+      demo@tradedeskai.app / DemoUser2026! · admin@tradedeskai.app / DemoAdmin2026!</p>
+    <p id="authOut" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Assistant -->
+  <section id="assistant" class="section" aria-labelledby="assistant-title">
+    <div class="section-head">
+      <p class="eyebrow">Help</p>
+      <h2 id="assistant-title">Assistant</h2>
+      <p>Ask about datasets, models or SLA risk. The assistant never asks for passwords
+      or MFA codes.</p>
+    </div>
+    <form id="chatForm" class="card chat-form">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <input id="chatInput" name="message" placeholder="Ask about datasets, models, SLA…" required autocomplete="off">
+      <button class="btn btn-primary" type="submit">Ask</button>
+    </form>
+    <p id="chatOut" class="status" aria-live="polite"></p>
+  </section>
 </main>
-<footer><img src="/logo.svg" alt="" width="28" height="28"> TradeDesk AI Pro ·
-© 2026 Faris Ali Javed · <a href="/privacy">Privacy</a> · Demo — sample data, no real tickets.</footer>
-<script src="/app.js"></script></body></html>
+
+<footer>
+  <div class="footer-inner">
+    <img src="/logo.svg" alt="" width="30" height="30">
+    <p><strong>TradeDesk AI Pro</strong> · © 2026 Faris Ali Javed ·
+    <a href="/privacy">Privacy</a> · Demo — labelled sample data, no real tickets.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
