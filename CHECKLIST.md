@@ -10,3 +10,5 @@
 - [x] GitHub push, Render deploy, live homepage/dashboard/privacy checked
 - [ ] Presentation upload to GitHub, LinkedIn after Faris approves wording,
       full live user-flow retest after each UI deploy
+
+- Trades redesign: problem/solution hero, auto-reply draft, lead score, booking queue, revenue calculator, model focus removed from UI.

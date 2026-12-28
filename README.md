@@ -1,14 +1,16 @@
-# TradeDesk AI Pro — Kaggle IT Helpdesk Analytics
+# TradeDesk AI Pro — Never Lose a Job to a Missed Call
 
 <p><img src="static/logo.svg" alt="TradeDesk AI Pro logo" width="96" height="96"></p>
 
 © 2026 Faris Ali Javed. All rights reserved.
 
-TradeDesk AI Pro turns IT helpdesk tickets into a big analytics dashboard:
-volume, category, queue, priority and channel charts, SLA breach and reopen
-rates, satisfaction, a volume trend and forecast, three explainable text
-models (category, queue, priority) with hold-out metrics, instant ticket
-classification with SLA risk, saved tickets, and JSON/CSV reports.
+UK trades problem: on site, phone ringing, customer rings the next number
+instead of leaving voicemail. TradeDesk AI Pro is the solution — instant
+auto-reply draft, AI lead scoring (0-100, hottest-first), booking queue
+(New/Replied/Booked/Won/Lost), missed-call revenue calculator, trades
+chatbot (gas emergency guidance), plus ITSM analytics structured around
+the five IT management activities on licensed Kaggle schemas.
+Simulated demo: no real calls, SMS or WhatsApp messages are sent.
 
 ## Kaggle datasets (licensed)
 Designed around licensed Kaggle schemas — see `data/README.md`:
@@ -27,7 +29,6 @@ Download the full licensed datasets from Kaggle with your own account to retrain
   flow steps, outcome (alignment / delivery / support / readiness / value)
   and where that activity lives in TradeDesk
 - Dashboard: KPIs, category/queue/priority/channel bars, trend, forecast, top SLA risks
-- Models: pure-Python centroid text classifiers, confidence + alternatives, hold-out accuracy
 - Human-readable classify results (confidence tiles, SLA risk meter, reasons,
   next steps) and report summaries — no raw JSON in the interface
 - Classify & save tickets; status flow New → Triaged → In Progress → Resolved/Closed

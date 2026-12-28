@@ -7,3 +7,5 @@
 6. Classify & save: SLA risk, routing, status flow, reports CSV/JSON
 7. Privacy/security: local scoring, sensitive-data rejection, creator/admin-only, audit
 8. Honest limits & roadmap: retrain on full licensed Kaggle export, live ITSM integration
+
+- Trades redesign: problem/solution hero, auto-reply draft, lead score, booking queue, revenue calculator, model focus removed from UI.

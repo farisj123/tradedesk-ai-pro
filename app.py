@@ -14,7 +14,8 @@ from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import urlparse
 from engine import (classify, chat_answer, contains_sensitive, analytics,
-                    model_metrics, forecast, report_csv, DATASETS, SAMPLE, CHANNELS)
+                    model_metrics, forecast, report_csv, DATASETS, SAMPLE, CHANNELS,
+                    lead_assess, revenue_calc, trade_chat, TRADES, LEAD_CHANNELS, LEAD_STATUSES)
 
 ROOT = Path(__file__).resolve().parent
 DB = os.environ.get("DATABASE_PATH", str(ROOT / "tradedeskai.db"))
@@ -50,6 +51,9 @@ def init():
     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,actor TEXT,action TEXT,detail TEXT,created REAL);
     CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY,user_id INTEGER,title TEXT,body TEXT,created REAL);
     CREATE TABLE IF NOT EXISTS resets(email TEXT,code TEXT,expires REAL);
+    CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY,owner INTEGER,trade TEXT,channel TEXT,
+      job TEXT,urgency TEXT,preferred_time TEXT,status TEXT,score INTEGER,band TEXT,
+      reply_draft TEXT,fingerprint TEXT UNIQUE,created REAL);
     """)
     for name, email, pw, role in [
         ("Demo Analyst", "demo@tradedeskai.app", "DemoUser2026!", "user"),
@@ -178,6 +182,18 @@ class H(BaseHTTPRequestHandler):
                 d = dict(r); d.pop("fingerprint", None); d["detail"] = json.loads(d["detail"])
                 out.append(d)
             return self.sendj({"tickets": out})
+        if p == "/api/leads":
+            u = self.user()
+            if not u: return self.sendj({"error": "Please sign in."}, 401)
+            c = db()
+            rows = (c.execute("SELECT * FROM leads ORDER BY score DESC,id DESC").fetchall()
+                    if u["role"] in ("agent", "admin") else
+                    c.execute("SELECT * FROM leads WHERE owner=? ORDER BY score DESC,id DESC",
+                              (u["id"],)).fetchall())
+            out=[]
+            for r in rows:
+                d=dict(r); d.pop("fingerprint",None); out.append(d)
+            return self.sendj({"leads": out})
         if p == "/api/audit":
             u = self.user()
             if not u: return self.sendj({"error": "Please sign in to view the audit trail."}, 401)
@@ -209,7 +225,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/chat":
             msg = (d.get("message") or "").strip()[:500]
             if not msg: return self.sendj({"error": "Please type a question."}, 400)
-            return self.sendj({"answer": chat_answer(msg)})
+            return self.sendj({"answer": trade_chat(msg) or chat_answer(msg)})
         if p == "/api/classify":  # instant model demo, stores nothing
             title = (d.get("title") or "").strip()[:300]
             if not title: return self.sendj({"error": "Enter a ticket title."}, 400)
@@ -218,6 +234,16 @@ class H(BaseHTTPRequestHandler):
             channel = d.get("channel") if d.get("channel") in CHANNELS else "Portal"
             impact = d.get("impact") if d.get("impact") in ("person", "team", "organisation") else "team"
             return self.sendj({"result": classify(title, channel, impact)})
+        if p == "/api/lead-assess":
+            job = (d.get("job") or "").strip()[:300]
+            if not job: return self.sendj({"error": "Describe the job."}, 400)
+            if contains_sensitive(job):
+                return self.sendj({"error": "Remove phone numbers, bank details, passwords or codes."}, 400)
+            return self.sendj({"result": lead_assess(d.get("trade"), d.get("channel"), job,
+                                d.get("urgency"), (d.get("preferred_time") or "").strip()[:60])})
+        if p == "/api/revenue":
+            return self.sendj({"result": revenue_calc(d.get("missed_per_week"), d.get("avg_job_value"),
+                                d.get("conversion_pct"), d.get("recovered_pct", 50))})
         if p == "/api/signup":
             name = (d.get("name") or "").strip()[:80]
             emailv = (d.get("email") or "").strip().lower(); pw = d.get("password") or ""
@@ -266,6 +292,37 @@ class H(BaseHTTPRequestHandler):
             return self.sendj({"message": "Password reset. Please sign in."})
         u = self.user()
         if not u: return self.sendj({"error": "Please sign in."}, 401)
+        if p == "/api/leads":
+            job = (d.get("job") or "").strip()[:300]
+            if not job: return self.sendj({"error": "Describe the job."}, 400)
+            if contains_sensitive(job):
+                return self.sendj({"error": "Do not enter phone numbers, bank details, passwords or codes."}, 400)
+            if not d.get("consent"):
+                return self.sendj({"error": "Confirm the customer consented to be contacted."}, 400)
+            a = lead_assess(d.get("trade"), d.get("channel"), job, d.get("urgency"),
+                            (d.get("preferred_time") or "").strip()[:60])
+            fp = hashlib.sha256(f"{u['id']}|{job.lower()}|{a['channel']}".encode()).hexdigest()
+            if c.execute("SELECT 1 FROM leads WHERE fingerprint=?", (fp,)).fetchone():
+                return self.sendj({"error": "You have already saved this lead."}, 409)
+            cur = c.execute("INSERT INTO leads(owner,trade,channel,job,urgency,preferred_time,status,score,band,reply_draft,fingerprint,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                (u["id"],a["trade"],a["channel"],job,a["urgency"],a["preferred_time"],"New",a["score"],a["band"],a["reply_draft"],fp,time.time()))
+            audit(c,u["email"],"lead_created",f"Lead #{cur.lastrowid} {a['band']} {a['score']}")
+            notify(c,u["id"],f"Lead #{cur.lastrowid} {a['band']}",f"Score {a['score']}/100. Auto-reply draft ready (demo, not sent).")
+            c.commit()
+            result = send_email(u["email"], f"{APP} lead saved", f"Lead #{cur.lastrowid}: {a['band']} {a['score']}/100.")
+            return self.sendj({"message": f"Lead saved to booking queue. Email update: {result}.", "id": cur.lastrowid, "assessment": a}, 201)
+        if p == "/api/leads/status":
+            lid=d.get("lead_id"); status=(d.get("status") or "").strip()
+            if status not in LEAD_STATUSES: return self.sendj({"error":"Choose a valid status."},400)
+            r=c.execute("SELECT * FROM leads WHERE id=?",(lid,)).fetchone()
+            if not r: return self.sendj({"error":"Lead not found."},404)
+            if r["owner"]!=u["id"] and u["role"] not in ("agent","admin"):
+                return self.sendj({"error":"You can only update your own leads."},403)
+            if r["status"] in ("Won","Lost"): return self.sendj({"error":f"{r['status']} leads cannot change status."},409)
+            c.execute("UPDATE leads SET status=? WHERE id=?",(status,lid))
+            audit(c,u["email"],"lead_status",f"Lead #{lid} {status}")
+            notify(c,r["owner"],f"Lead #{lid} {status}",f"Booking queue updated in {APP}.")
+            c.commit(); return self.sendj({"message":f"Lead #{lid} is now {status}.","status":status})
         if p == "/api/tickets":
             title = (d.get("title") or "").strip()[:300]
             channel = d.get("channel") if d.get("channel") in CHANNELS else "Portal"

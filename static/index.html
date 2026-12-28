@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TradeDesk AI Pro — professional ITSM analytics, explainable ticket classification and reports, built on licensed Kaggle dataset schemas with labelled sample data.">
+<meta name="description" content="TradeDesk AI Pro — UK trades missed-call auto-reply, AI lead scoring, booking queue and revenue calculator, with ITSM analytics on licensed Kaggle schemas.">
 <meta name="theme-color" content="#0b2a4a">
-<title>TradeDesk AI Pro — ITSM Analytics &amp; AI Ticket Triage</title>
+<title>TradeDesk AI Pro — Never Lose a Job to a Missed Call</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo.svg">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -17,7 +17,7 @@
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="TradeDesk AI Pro home">
       <img src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-text"><strong>TradeDesk AI Pro</strong><small>ITSM analytics · AI triage</small></span>
+      <span class="brand-text"><strong>TradeDesk AI Pro</strong><small>Missed calls → booked jobs</small></span>
     </a>
     <div class="top-actions">
       <button id="signinBtn" class="btn btn-ghost" type="button">Sign in</button>
@@ -26,10 +26,13 @@
     </div>
   </div>
   <nav class="mainnav" aria-label="Main">
+    <a href="#problem">Problem</a>
+    <a href="#lead">Auto-reply</a>
+    <a href="#booking">Booking queue</a>
+    <a href="#revenue">Revenue</a>
     <a href="#itsm">ITSM model</a>
     <a href="#dashboard">Dashboard</a>
-    <a href="#classify">Classify</a>
-    <a href="#models">Models &amp; reports</a>
+    <a href="#models">Reports</a>
     <a href="#tickets">My tickets</a>
     <a href="#datasets">Datasets</a>
     <a href="#assistant">Assistant</a>
@@ -41,18 +44,19 @@
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">IT service management, measured</p>
-      <h1 id="hero-title">See every helpdesk ticket clearly.</h1>
-      <p class="lede">Plan demand, triage incidents with explainable AI, protect the service,
-      and prove improvement — one professional dashboard for the whole ITSM lifecycle.</p>
+      <p class="eyebrow">For UK trades · plumbers, electricians, roofers &amp; more</p>
+      <h1 id="hero-title">Never lose a job to a missed call.</h1>
+      <p class="lede">You are on site, hands full, phone ringing. The customer does not leave
+      voicemail — they ring the next number. TradeDesk replies in seconds, scores the lead,
+      and books the job hottest-first.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="#dashboard">View dashboard</a>
-        <a class="btn btn-outline btn-lg" href="#classify">Classify a ticket</a>
+        <a class="btn btn-primary btn-lg" href="#lead">Try auto-reply</a>
+        <a class="btn btn-outline btn-lg" href="#revenue">Revenue calculator</a>
       </div>
       <ul class="trust">
-        <li>Licensed Kaggle schemas</li>
-        <li>Labelled sample data</li>
-        <li>Scored locally — no external AI</li>
+        <li>60-second reply draft</li>
+        <li>AI lead score 0–100</li>
+        <li>Booking queue</li>
         <li>Privacy by design</li>
       </ul>
       <p id="me" class="me" role="status">Loading account status…</p>
@@ -60,11 +64,125 @@
     <div class="hero-panel" aria-label="Service snapshot">
       <div class="hero-panel-head">
         <img src="/logo.svg" alt="" width="36" height="36">
-        <div><strong>Service snapshot</strong><small>Sample data · updated from the live API</small></div>
+        <div><strong>Missed-call snapshot</strong><small>Demo · live API · sample analytics below</small></div>
         <span class="live-dot" aria-hidden="true"></span>
       </div>
       <div id="kpis" class="kpis" aria-live="polite">
         <div class="kpi skeleton">Loading metrics…</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Problem -> solution -->
+  <section id="problem" class="section" aria-labelledby="problem-title">
+    <div class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">Good trades lose work every day — not on price, on answering.</h2>
+      <p>Most UK plumbing &amp; heating firms are one person or a small team. A boiler
+      install averages about £2,820, yet surveys in the idea shared with us suggest many
+      trades have lost work by not answering, and most find calls hard to take on site.
+      In January, no heating means no voicemail — the customer rings the next number.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card step-card"><span class="step-no">1</span><h3>Missed call</h3>
+        <p class="muted">On a roof, under a floor, driving — the call is missed and the job walks away.</p></div>
+      <div class="card step-card"><span class="step-no">2</span><h3>Instant auto-reply</h3>
+        <p class="muted">A friendly draft replies in seconds, asks the job and a time, and keeps the customer warm.</p></div>
+      <div class="card step-card"><span class="step-no">3</span><h3>Scored &amp; booked</h3>
+        <p class="muted">AI scores urgency and value, queues hottest-first, and tracks New → Replied → Booked → Won.</p></div>
+    </div>
+    <p class="muted small">Market figures are context from the shared idea, not a guarantee.
+    This is a simulated demo: no real calls, SMS or WhatsApp messages are sent.</p>
+  </section>
+
+  <!-- Lead auto-reply -->
+  <section id="lead" class="section" aria-labelledby="lead-title">
+    <div class="section-head">
+      <p class="eyebrow">Solution · auto-reply &amp; lead scoring</p>
+      <h2 id="lead-title">Turn a missed call into a booked job</h2>
+      <p>Describe the job — never a phone number, bank detail or password. You get a
+      ready-to-send reply draft, a lead score with reasons, and next steps.
+      Saving to the booking queue needs sign-in and customer consent.</p>
+    </div>
+    <div class="split">
+      <form id="leadForm" class="card form-card">
+        <div class="form-row">
+          <label>Trade
+            <select name="trade">
+              <option>Plumbing &amp; heating</option><option>Electrical</option>
+              <option>Roofing</option><option>Drainage</option><option>Building</option>
+              <option>Locksmith</option><option>Landscaping</option>
+            </select></label>
+          <label>Channel
+            <select name="channel">
+              <option>Missed call</option><option>SMS</option><option>WhatsApp</option>
+              <option>Web chat</option><option>Email</option>
+            </select></label>
+        </div>
+        <label>Job
+          <input name="job" required maxlength="300" autocomplete="off"
+                 placeholder="e.g. Boiler install, no heating since morning">
+        </label>
+        <div class="form-row">
+          <label>Urgency
+            <select name="urgency">
+              <option>Emergency</option><option selected>Today</option>
+              <option>This week</option><option>Quote only</option>
+            </select></label>
+          <label>Preferred time
+            <input name="preferred_time" maxlength="60" autocomplete="off" placeholder="e.g. today 4pm">
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" value="1">
+          Customer consented to be contacted</label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Draft auto-reply</button>
+          <button class="btn btn-outline" type="button" id="saveLeadBtn">Save to booking queue</button>
+        </div>
+      </form>
+      <div id="leadOut" class="card result-card" aria-live="polite">
+        <p class="muted">Your reply draft, lead score and next steps will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking queue -->
+  <section id="booking" class="section" aria-labelledby="booking-title">
+    <div class="section-head">
+      <p class="eyebrow">Solution · booking queue</p>
+      <h2 id="booking-title">My booking queue</h2>
+      <p>Hottest leads first. Only you — or an admin/agent — can see your leads.
+      Won and lost leads offer no further actions.</p>
+    </div>
+    <div id="leadList" class="ticket-list"><p class="muted">Sign in to see your booking queue.</p></div>
+  </section>
+
+  <!-- Revenue -->
+  <section id="revenue" class="section" aria-labelledby="revenue-title">
+    <div class="section-head">
+      <p class="eyebrow">Solution · revenue at risk</p>
+      <h2 id="revenue-title">What are missed calls costing you?</h2>
+      <p>Missed calls × average job value × conversion. Estimates only — never a promise.
+      Nothing you enter here is stored.</p>
+    </div>
+    <div class="split">
+      <form id="revenueForm" class="card form-card">
+        <label>Missed calls per week
+          <input name="missed_per_week" type="number" min="0" max="500" value="10" required></label>
+        <label>Average job value (£)
+          <input name="avg_job_value" type="number" min="0" max="50000" value="450" required></label>
+        <div class="form-row">
+          <label>Conversion (%)
+            <input name="conversion_pct" type="number" min="0" max="100" value="30" required></label>
+          <label>Recovered by auto-reply (%)
+            <input name="recovered_pct" type="number" min="0" max="100" value="50" required></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Calculate</button>
+      </form>
+      <div id="revenueOut" class="card result-card" aria-live="polite">
+        <p class="muted">Example: 10 missed calls a week at £450 and 30% conversion is
+        about £5,846 a month at risk. Run your own numbers.</p>
       </div>
     </div>
   </section>
@@ -102,7 +220,7 @@
           <li><strong>Deploy release</strong><small>release gates</small></li>
           <li class="flow-end"><strong>Live service</strong><small>tested before launch</small></li>
         </ol>
-        <p class="lane-link">In TradeDesk: <a href="#models">three explainable models</a></p>
+        <p class="lane-link">In TradeDesk: <a href="#lead">auto-reply &amp; lead scoring</a></p>
       </article>
 
       <article class="lane lane-operations">
@@ -174,8 +292,8 @@
   <section id="classify" class="section" aria-labelledby="classify-title">
     <div class="section-head">
       <p class="eyebrow">IT Operations</p>
-      <h2 id="classify-title">Classify a ticket</h2>
-      <p>Instant category, queue and priority from three explainable models, with an SLA
+      <h2 id="classify-title">Triage a job ticket</h2>
+      <p>Instant category, queue and priority, with an SLA
       risk score and next steps. Classification stores nothing; saving needs sign-in.
       Never include passwords, codes, phone or bank details.</p>
     </div>
@@ -217,15 +335,14 @@
   <section id="models" class="section" aria-labelledby="models-title">
     <div class="section-head">
       <p class="eyebrow">Solution Delivery · Continual Improvement</p>
-      <h2 id="models-title">Models &amp; reports</h2>
-      <p>Hold-out accuracy on the labelled sample set — sample metrics only, not a
-      production claim. Reports need sign-in.</p>
+      <h2 id="models-title">Reports</h2>
+      <p>Service reports from the labelled sample set. Reports need sign-in.</p>
     </div>
-    <div id="modelCards" class="grid grid-3"></div>
+    
     <div class="card report-card">
       <div>
         <h3>Service report</h3>
-        <p class="muted">Analytics, model metrics, forecast and dataset attribution.</p>
+        <p class="muted">Analytics, forecast and dataset attribution.</p>
       </div>
       <div class="form-actions">
         <button id="reportBtn" class="btn btn-primary" type="button">View report</button>
@@ -307,12 +424,12 @@
     <div class="section-head">
       <p class="eyebrow">Help</p>
       <h2 id="assistant-title">Assistant</h2>
-      <p>Ask about datasets, models or SLA risk. The assistant never asks for passwords
+      <p>Ask about missed calls, booking, revenue, datasets or SLA risk. Gas smell? Ask me. The assistant never asks for passwords
       or MFA codes.</p>
     </div>
     <form id="chatForm" class="card chat-form">
       <label class="sr-only" for="chatInput">Your question</label>
-      <input id="chatInput" name="message" placeholder="Ask about datasets, models, SLA…" required autocomplete="off">
+      <input id="chatInput" name="message" placeholder="Ask: missed call, boiler, revenue, gas smell…" required autocomplete="off">
       <button class="btn btn-primary" type="submit">Ask</button>
     </form>
     <p id="chatOut" class="status" aria-live="polite"></p>
@@ -323,7 +440,7 @@
   <div class="footer-inner">
     <img src="/logo.svg" alt="" width="30" height="30">
     <p><strong>TradeDesk AI Pro</strong> · © 2026 Faris Ali Javed ·
-    <a href="/privacy">Privacy</a> · Demo — labelled sample data, no real tickets.</p>
+    <a href="/privacy">Privacy</a> · Demo — simulated auto-reply, no real calls/messages sent.</p>
   </div>
 </footer>
 <script src="/app.js"></script>

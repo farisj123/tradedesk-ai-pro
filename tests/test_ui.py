@@ -33,7 +33,7 @@ class UiTests(unittest.TestCase):
 
     def test_all_interactive_ids_present(self):
         for element_id in ("kpis", "charts", "trend", "forecast", "classifyForm",
-                           "saveBtn", "classifyOut", "modelCards", "reportBtn",
+                           "saveBtn", "classifyOut", "leadForm", "leadOut", "leadList", "revenueForm", "revenueOut", "reportBtn",
                            "reportOut", "ticketList", "datasetList", "signupForm",
                            "signinForm", "forgotForm", "resetForm", "authOut",
                            "chatForm", "chatOut", "me", "signinBtn", "signupBtn",

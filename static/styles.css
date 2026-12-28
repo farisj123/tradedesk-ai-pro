@@ -246,3 +246,20 @@ footer a{color:#fff;font-weight:700}
   html{scroll-behavior:auto}
   .btn{transition:none}
 }
+
+/* Trades problem->solution, smooth professional */
+html{scroll-padding-top:118px}
+.card,.lane,.btn{transition:transform .25s ease,box-shadow .25s ease,background .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(11,42,74,.13)}
+.step-card{position:relative;padding-top:2.6rem}
+.step-no{position:absolute;top:1rem;left:1.15rem;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-weight:850;
+  display:inline-flex;align-items:center;justify-content:center}
+.reply-draft{margin:.6rem 0;padding:.9rem 1rem;background:#f0f9ff;border-left:4px solid var(--sky);
+  border-radius:0 12px 12px 0;color:#173a5c}
+.check{display:flex;align-items:center;gap:.6rem;font-weight:650}
+.check input{width:22px;height:22px;min-height:22px;flex:none}
+.hero{animation:rise .6s ease both}
+.section{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

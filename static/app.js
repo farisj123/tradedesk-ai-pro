@@ -85,7 +85,7 @@ async function load() {
       `<span class="risk-count">${esc(r.breaches)} breaches</span></div>`).join('')
       || '<p class="muted">No SLA breaches in the sample.</p>';
     const names = {category: 'Category model', queue: 'Queue model', priority: 'Priority model'};
-    $('#modelCards').innerHTML = Object.entries(d.models).map(([k, v]) =>
+    if ($('#modelCards')) $('#modelCards').innerHTML = Object.entries(d.models).map(([k, v]) =>
       `<div class="card model-card"><h3>${esc(names[k] || k)}</h3>` +
       `<span class="big">${esc(v.accuracy_pct)}%</span>` +
       `<p class="muted">Hold-out accuracy · trained on ${esc(v.train_rows)} · ` +
@@ -105,6 +105,7 @@ async function load() {
       : 'Not signed in — the dashboard uses public sample data.';
     $('#signoutBtn').hidden = !me.user;
     $('#signinBtn').hidden = !!me.user;
+    if (me.user) loadLeads(); else $('#leadList').innerHTML = '<p class="muted">Sign in to see your booking queue.</p>';
     $('#signupBtn').hidden = !!me.user;
     if (me.user) {
       const t = await api('/api/tickets');
@@ -190,3 +191,67 @@ $('#chatForm').onsubmit = async e => {
   } catch (err) { $('#chatOut').textContent = err.message; }
 };
 load();
+
+function leadHtml(r, message) {
+  const cls = r.band === 'Hot' ? 'risk-high' : r.band === 'Warm' ? 'risk-med' : '';
+  return (message ? `<p class="notice">${esc(message)}</p>` : '') +
+    `<h3>${esc(r.band)} lead · ${esc(r.score)}/100</h3>` +
+    `<div class="meter" aria-hidden="true"><i class="${cls}" style="width:${esc(r.score)}%"></i></div>` +
+    `<p><strong>Auto-reply draft</strong></p><blockquote class="reply-draft">${esc(r.reply_draft)}</blockquote>` +
+    `<h3>Why this score</h3><ul class="result-list">` +
+    r.reasons.map(x => `<li>${esc(x)}</li>`).join('') + `</ul>` +
+    `<h3>Next steps</h3><ol class="result-list">` +
+    r.next_steps.map(x => `<li>${esc(x)}</li>`).join('') + `</ol>`;
+}
+async function loadLeads() {
+  try {
+    const t = await api('/api/leads');
+    $('#leadList').innerHTML = t.leads.length ? t.leads.map(x =>
+      `<div class="card ticket-card"><div class="ticket-top">` +
+      `<strong>#${esc(x.id)} ${esc(x.job)}</strong><span class="pill">${esc(x.band)} ${esc(x.score)}/100</span></div>` +
+      `<p class="ticket-meta">${esc(x.trade)} · ${esc(x.channel)} · ${esc(x.urgency)}` +
+      (x.preferred_time ? ` · ${esc(x.preferred_time)}` : '') +
+      ` · status <strong>${esc(x.status)}</strong></p>` +
+      `<blockquote class="reply-draft">${esc(x.reply_draft)}</blockquote>` +
+      (['Won','Lost'].includes(x.status)
+        ? '<p class="muted small">Completed — no further actions.</p>'
+        : `<div class="form-actions">${['Replied','Booked','Won','Lost'].map(st =>
+            `<button class="btn btn-outline" type="button" data-lead="${esc(x.id)}" data-status="${st}">${st}</button>`).join('')}</div>`) +
+      `</div>`).join('')
+      : '<p class="muted">No leads yet. Draft an auto-reply above and save it.</p>';
+    document.querySelectorAll('[data-lead]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await api('/api/leads/status', {method:'POST',
+          body: JSON.stringify({lead_id:+b.dataset.lead, status:b.dataset.status})});
+        loadLeads();
+      } catch (err) { b.disabled=false; $('#leadList').insertAdjacentHTML('afterbegin', `<p class="error">${esc(err.message)}</p>`); }
+    });
+  } catch (e) { $('#leadList').innerHTML = `<p class="error">${esc(e.message)}</p>`; }
+}
+const leadData = () => { const d = formData($('#leadForm')); d.consent = !!$('#leadForm').consent.checked; return d; };
+$('#leadForm').onsubmit = async e => {
+  e.preventDefault();
+  $('#leadOut').innerHTML = '<p class="muted">Drafting reply…</p>';
+  try { $('#leadOut').innerHTML = leadHtml((await api('/api/lead-assess',{method:'POST',body:JSON.stringify(leadData())})).result); }
+  catch (err) { $('#leadOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+};
+$('#saveLeadBtn').onclick = async () => {
+  $('#leadOut').innerHTML = '<p class="muted">Saving…</p>';
+  try {
+    const r = await api('/api/leads',{method:'POST',body:JSON.stringify(leadData())});
+    $('#leadOut').innerHTML = leadHtml(r.assessment, r.message); loadLeads();
+  } catch (err) { $('#leadOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+};
+$('#revenueForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = (await api('/api/revenue',{method:'POST',body:JSON.stringify(formData(e.target))})).result;
+    const gbp = n => '£' + Number(n).toLocaleString('en-GB');
+    $('#revenueOut').innerHTML = `<h3>Revenue at risk</h3><div class="result-grid">` +
+      `<div class="result-tile"><small>At risk / month</small><strong>${gbp(r.monthly_at_risk)}</strong></div>` +
+      `<div class="result-tile"><small>Recoverable / month</small><strong>${gbp(r.monthly_recoverable)}</strong></div>` +
+      `<div class="result-tile"><small>Recoverable / year</small><strong>${gbp(r.yearly_recoverable)}</strong></div></div>` +
+      `<p class="muted">${esc(r.note)}</p>`;
+  } catch (err) { $('#revenueOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+};

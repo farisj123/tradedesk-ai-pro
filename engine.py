@@ -204,3 +204,64 @@ def chat_answer(msg):
     if "sla" in m:
         return "SLA risk combines predicted priority, urgency words and impact. Critical tickets target a 1-hour response."
     return "Ask me about datasets, models, SLA risk, or paste a ticket title in the classifier. I never ask for passwords."
+
+# --- UK trades missed-call problem -> solution (original, simulated demo) ---
+TRADES = ("Plumbing & heating", "Electrical", "Roofing", "Drainage",
+          "Building", "Locksmith", "Landscaping")
+LEAD_CHANNELS = ("Missed call", "SMS", "WhatsApp", "Web chat", "Email")
+URGENCIES = ("Emergency", "Today", "This week", "Quote only")
+LEAD_STATUSES = ("New", "Replied", "Booked", "Won", "Lost")
+_HIGH_VALUE = ("boiler", "rewire", "extension", "roof replacement", "no heating",
+               "burst", "flood", "consumer unit", "bathroom", "kitchen")
+def lead_assess(trade, channel, job, urgency, preferred_time=""):
+    trade = trade if trade in TRADES else TRADES[0]
+    channel = channel if channel in LEAD_CHANNELS else "Missed call"
+    urgency = urgency if urgency in URGENCIES else "Today"
+    job = (job or "").strip()[:300]
+    score = {"Emergency": 45, "Today": 32, "This week": 20, "Quote only": 10}[urgency]
+    reasons = [f"{urgency} urgency"]
+    if channel == "Missed call":
+        score += 18; reasons.append("Missed call — reply fast before they ring the next number")
+    low = job.lower()
+    for w in _HIGH_VALUE:
+        if w in low:
+            score += 14; reasons.append(f"High-value signal: {w}"); break
+    if preferred_time:
+        score += 8; reasons.append("Customer gave a preferred time")
+    score = min(100, score)
+    band = "Hot" if score >= 70 else "Warm" if score >= 45 else "Cool"
+    reply = (f"Hi, sorry we missed your call — this is your local {trade.lower()} team. "
+             f"We can help with: {job or 'your job'}. "
+             + (f"Is {preferred_time} still good for a visit or call-back? " if preferred_time
+                else "What time suits you today for a quick call-back? ")
+             + "Reply here and we will book you in. (Demo draft — no message sent.)")
+    return {"trade": trade, "channel": channel, "job": job, "urgency": urgency,
+            "preferred_time": (preferred_time or "")[:60], "score": score, "band": band,
+            "reasons": reasons, "reply_draft": reply,
+            "next_steps": ["Send the auto-reply draft within 60 seconds",
+                           "Call back hot leads first", "Confirm booking time in writing",
+                           "Never ask for bank details or passwords"]}
+def revenue_calc(missed_per_week, avg_job_value, conversion_pct, recovered_pct=50):
+    def num(v, lo, hi, default):
+        try: return max(lo, min(hi, float(v)))
+        except Exception: return default
+    missed = num(missed_per_week, 0, 500, 10); value = num(avg_job_value, 0, 50000, 450)
+    conv = num(conversion_pct, 0, 100, 30); rec = num(recovered_pct, 0, 100, 50)
+    at_risk = missed * 4.33 * value * conv / 100
+    return {"missed_per_week": missed, "avg_job_value": value, "conversion_pct": conv,
+            "recovered_pct": rec, "monthly_at_risk": round(at_risk),
+            "monthly_recoverable": round(at_risk * rec / 100),
+            "yearly_recoverable": round(at_risk * rec / 100 * 12),
+            "note": "Estimate only, not a guarantee. Example market context from the idea: "
+                    "a boiler install averages about £2,820."}
+def trade_chat(msg):
+    m = (msg or "").lower()
+    if "gas" in m and ("smell" in m or "leak" in m):
+        return "Leave the property now, do not touch switches, call National Gas Emergency 0800 111 999. Only Gas Safe engineers work on gas."
+    if "boiler" in m or "heating" in m:
+        return "No heating is a hot lead: auto-reply in 60 seconds, offer today/tomorrow slots, Gas Safe only for gas work."
+    if "missed" in m or "call" in m:
+        return "TradeDesk drafts an instant reply for every missed call, scores the lead, and queues booking hottest-first."
+    if "price" in m or "cost" in m or "revenue" in m:
+        return "Use the revenue calculator: missed calls × average job value × conversion = money at risk each month (estimate only)."
+    return None
