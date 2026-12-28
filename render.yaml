@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tradedesk-ai-pro
+    runtime: python
+    plan: free
+    buildCommand: echo "stdlib only - nothing to install"
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false

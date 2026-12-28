@@ -1,0 +1,241 @@
+id,title,category,queue,priority,channel,sla_hours,resolution_hours,reopened,satisfaction,day,source
+1,Cannot sign in after password reset,Account & Access,IT Support,High,Portal,4,1.6,True,3,2026-12-01,synthetic sample
+2,MFA prompt loops on new phone for finance team,Account & Access,IT Support,Medium,Email,6,3.5,False,4,2026-12-02,synthetic sample
+3,Locked out of finance system in head office,Account & Access,Technical Support,High,Chat,3,2.3,False,5,2026-12-03,synthetic sample
+4,New starter account not created after update,Account & Access,IT Support,Medium,Phone,8,7.5,False,3,2026-12-04,synthetic sample
+5,VPN drops every ten minutes for new starter,Network & VPN,Technical Support,High,Walk-up,5,5.6,False,4,2026-12-05,synthetic sample
+6,Office wifi dead zone on floor two on laptop,Network & VPN,IT Support,Medium,Portal,12,15.6,False,5,2026-12-06,synthetic sample
+7,Remote desktop cannot reach server again today,Network & VPN,Technical Support,High,Email,6,8.9,False,3,2026-12-07,synthetic sample
+8,Slow network for whole team for remote worker,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,0.8,False,4,2026-12-08,synthetic sample
+9,Laptop battery swelling,Hardware,IT Support,High,Phone,24,13.9,False,5,2026-12-09,synthetic sample
+10,Broken monitor flickering for finance team,Hardware,IT Support,Low,Walk-up,48,36.5,False,3,2026-12-10,synthetic sample
+11,Printer jam and toner error in head office,Hardware,Customer Service,Low,Portal,24,22.6,False,4,2026-12-11,synthetic sample
+12,Docking station not charging laptop after update,Hardware,IT Support,Medium,Email,24,26.9,True,5,2026-12-12,synthetic sample
+13,Excel crashes opening large file for new starter,Software & Apps,Product Support,Medium,Chat,12,15.6,False,3,2026-12-13,synthetic sample
+14,CRM update failed to install on laptop,Software & Apps,Product Support,High,Phone,8,11.8,False,4,2026-12-14,synthetic sample
+15,Browser extension blocks portal again today,Software & Apps,Technical Support,Low,Walk-up,24,9.6,False,5,2026-12-15,synthetic sample
+16,Payroll app error on submit for remote worker,Software & Apps,Product Support,Critical,Portal,4,2.3,False,3,2026-12-16,synthetic sample
+17,Outlook not sending email,Email & Collaboration,IT Support,High,Email,4,3.0,False,4,2026-12-17,synthetic sample
+18,Teams meeting audio echo for finance team,Email & Collaboration,Customer Service,Low,Chat,24,22.6,False,5,2026-12-18,synthetic sample
+19,Shared mailbox permissions missing in head office,Email & Collaboration,IT Support,Medium,Phone,8,9.0,False,3,2026-12-19,synthetic sample
+20,Calendar invites going to spam after update,Email & Collaboration,Technical Support,Medium,Walk-up,12,15.6,False,4,2026-12-20,synthetic sample
+21,Suspicious phishing email reported for new starter,Security,Security,Critical,Portal,1,1.5,False,5,2026-12-21,synthetic sample
+22,Malware alert on workstation on laptop,Security,Security,Critical,Email,2,0.8,False,3,2026-12-22,synthetic sample
+23,USB device blocked by policy again today,Security,Security,Low,Chat,24,13.9,True,4,2026-12-23,synthetic sample
+24,Possible account compromise sign in abroad for remote worker,Security,Security,Critical,Phone,1,0.8,False,5,2026-12-24,synthetic sample
+25,Whole site system outage,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,0.9,False,3,2026-12-25,synthetic sample
+26,Payment service down for customers for finance team,Service Outage,Service Outages and Maintenance,Critical,Portal,2,2.2,False,4,2026-12-26,synthetic sample
+27,Intermittent portal outage in head office,Service Outage,Technical Support,High,Email,4,5.2,False,5,2026-12-27,synthetic sample
+28,How to request software licence after update,How-To & Training,Customer Service,Low,Chat,48,71.0,False,3,2026-12-28,synthetic sample
+29,Training for new dashboard for new starter,How-To & Training,Customer Service,Low,Phone,72,28.8,False,4,2026-12-01,synthetic sample
+30,Guide to set up email signature on laptop,How-To & Training,Customer Service,Low,Walk-up,48,27.8,False,5,2026-12-02,synthetic sample
+31,Cannot sign in after password reset again today,Account & Access,IT Support,High,Portal,4,3.0,False,3,2026-12-03,synthetic sample
+32,MFA prompt loops on new phone for remote worker,Account & Access,IT Support,Medium,Email,6,5.6,False,4,2026-12-04,synthetic sample
+33,Locked out of finance system,Account & Access,Technical Support,High,Chat,3,3.4,False,5,2026-12-05,synthetic sample
+34,New starter account not created for finance team,Account & Access,IT Support,Medium,Phone,8,10.4,True,3,2026-12-06,synthetic sample
+35,VPN drops every ten minutes in head office,Network & VPN,Technical Support,High,Walk-up,5,7.4,False,4,2026-12-07,synthetic sample
+36,Office wifi dead zone on floor two after update,Network & VPN,IT Support,Medium,Portal,12,4.8,False,5,2026-12-08,synthetic sample
+37,Remote desktop cannot reach server for new starter,Network & VPN,Technical Support,High,Email,6,3.5,False,3,2026-12-09,synthetic sample
+38,Slow network for whole team on laptop,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,1.5,False,4,2026-12-10,synthetic sample
+39,Laptop battery swelling again today,Hardware,IT Support,High,Phone,24,22.6,False,5,2026-12-11,synthetic sample
+40,Broken monitor flickering for remote worker,Hardware,IT Support,Low,Walk-up,48,53.8,False,3,2026-12-12,synthetic sample
+41,Printer jam and toner error,Hardware,Customer Service,Low,Portal,24,31.2,False,4,2026-12-13,synthetic sample
+42,Docking station not charging laptop for finance team,Hardware,IT Support,Medium,Email,24,35.5,False,5,2026-12-14,synthetic sample
+43,Excel crashes opening large file in head office,Software & Apps,Product Support,Medium,Chat,12,4.8,False,3,2026-12-15,synthetic sample
+44,CRM update failed to install after update,Software & Apps,Product Support,High,Phone,8,4.6,False,4,2026-12-16,synthetic sample
+45,Browser extension blocks portal for new starter,Software & Apps,Technical Support,Low,Walk-up,24,18.2,True,5,2026-12-17,synthetic sample
+46,Payroll app error on submit on laptop,Software & Apps,Product Support,Critical,Portal,4,3.8,False,3,2026-12-18,synthetic sample
+47,Outlook not sending email again today,Email & Collaboration,IT Support,High,Email,4,4.5,False,4,2026-12-19,synthetic sample
+48,Teams meeting audio echo for remote worker,Email & Collaboration,Customer Service,Low,Chat,24,31.2,False,5,2026-12-20,synthetic sample
+49,Shared mailbox permissions missing,Email & Collaboration,IT Support,Medium,Phone,8,11.8,False,3,2026-12-21,synthetic sample
+50,Calendar invites going to spam for finance team,Email & Collaboration,Technical Support,Medium,Walk-up,12,4.8,False,4,2026-12-22,synthetic sample
+51,Suspicious phishing email reported in head office,Security,Security,Critical,Portal,1,0.6,False,5,2026-12-23,synthetic sample
+52,Malware alert on workstation after update,Security,Security,Critical,Email,2,1.5,False,3,2026-12-24,synthetic sample
+53,USB device blocked by policy for new starter,Security,Security,Low,Chat,24,22.6,False,4,2026-12-25,synthetic sample
+54,Possible account compromise sign in abroad on laptop,Security,Security,Critical,Phone,1,1.1,False,5,2026-12-26,synthetic sample
+55,Whole site system outage again today,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,1.3,False,3,2026-12-27,synthetic sample
+56,Payment service down for customers for remote worker,Service Outage,Service Outages and Maintenance,Critical,Portal,2,3.0,True,4,2026-12-28,synthetic sample
+57,Intermittent portal outage,Service Outage,Technical Support,High,Email,4,1.6,False,5,2026-12-01,synthetic sample
+58,How to request software licence for finance team,How-To & Training,Customer Service,Low,Chat,48,27.8,False,3,2026-12-02,synthetic sample
+59,Training for new dashboard in head office,How-To & Training,Customer Service,Low,Phone,72,54.7,False,4,2026-12-03,synthetic sample
+60,Guide to set up email signature after update,How-To & Training,Customer Service,Low,Walk-up,48,45.1,False,5,2026-12-04,synthetic sample
+61,Cannot sign in after password reset for new starter,Account & Access,IT Support,High,Portal,4,4.5,False,3,2026-12-05,synthetic sample
+62,MFA prompt loops on new phone on laptop,Account & Access,IT Support,Medium,Email,6,7.8,False,4,2026-12-06,synthetic sample
+63,Locked out of finance system again today,Account & Access,Technical Support,High,Chat,3,4.4,False,5,2026-12-07,synthetic sample
+64,New starter account not created for remote worker,Account & Access,IT Support,Medium,Phone,8,3.2,False,3,2026-12-08,synthetic sample
+65,VPN drops every ten minutes,Network & VPN,Technical Support,High,Walk-up,5,2.9,False,4,2026-12-09,synthetic sample
+66,Office wifi dead zone on floor two for finance team,Network & VPN,IT Support,Medium,Portal,12,9.1,False,5,2026-12-10,synthetic sample
+67,Remote desktop cannot reach server in head office,Network & VPN,Technical Support,High,Email,6,5.6,True,3,2026-12-11,synthetic sample
+68,Slow network for whole team after update,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,2.2,False,4,2026-12-12,synthetic sample
+69,Laptop battery swelling for new starter,Hardware,IT Support,High,Phone,24,31.2,False,5,2026-12-13,synthetic sample
+70,Broken monitor flickering on laptop,Hardware,IT Support,Low,Walk-up,48,71.0,False,3,2026-12-14,synthetic sample
+71,Printer jam and toner error again today,Hardware,Customer Service,Low,Portal,24,9.6,False,4,2026-12-15,synthetic sample
+72,Docking station not charging laptop for remote worker,Hardware,IT Support,Medium,Email,24,13.9,False,5,2026-12-16,synthetic sample
+73,Excel crashes opening large file,Software & Apps,Product Support,Medium,Chat,12,9.1,False,3,2026-12-17,synthetic sample
+74,CRM update failed to install for finance team,Software & Apps,Product Support,High,Phone,8,7.5,False,4,2026-12-18,synthetic sample
+75,Browser extension blocks portal in head office,Software & Apps,Technical Support,Low,Walk-up,24,26.9,False,5,2026-12-19,synthetic sample
+76,Payroll app error on submit after update,Software & Apps,Product Support,Critical,Portal,4,5.2,False,3,2026-12-20,synthetic sample
+77,Outlook not sending email for new starter,Email & Collaboration,IT Support,High,Email,4,5.9,False,4,2026-12-21,synthetic sample
+78,Teams meeting audio echo on laptop,Email & Collaboration,Customer Service,Low,Chat,24,9.6,True,5,2026-12-22,synthetic sample
+79,Shared mailbox permissions missing again today,Email & Collaboration,IT Support,Medium,Phone,8,4.6,False,3,2026-12-23,synthetic sample
+80,Calendar invites going to spam for remote worker,Email & Collaboration,Technical Support,Medium,Walk-up,12,9.1,False,4,2026-12-24,synthetic sample
+81,Suspicious phishing email reported,Security,Security,Critical,Portal,1,0.9,False,5,2026-12-25,synthetic sample
+82,Malware alert on workstation for finance team,Security,Security,Critical,Email,2,2.2,False,3,2026-12-26,synthetic sample
+83,USB device blocked by policy in head office,Security,Security,Low,Chat,24,31.2,False,4,2026-12-27,synthetic sample
+84,Possible account compromise sign in abroad after update,Security,Security,Critical,Phone,1,1.5,False,5,2026-12-28,synthetic sample
+85,Whole site system outage for new starter,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,0.4,False,3,2026-12-01,synthetic sample
+86,Payment service down for customers on laptop,Service Outage,Service Outages and Maintenance,Critical,Portal,2,1.2,False,4,2026-12-02,synthetic sample
+87,Intermittent portal outage again today,Service Outage,Technical Support,High,Email,4,3.0,False,5,2026-12-03,synthetic sample
+88,How to request software licence for remote worker,How-To & Training,Customer Service,Low,Chat,48,45.1,False,3,2026-12-04,synthetic sample
+89,Training for new dashboard,How-To & Training,Customer Service,Low,Phone,72,80.6,True,4,2026-12-05,synthetic sample
+90,Guide to set up email signature for finance team,How-To & Training,Customer Service,Low,Walk-up,48,62.4,False,5,2026-12-06,synthetic sample
+91,Cannot sign in after password reset in head office,Account & Access,IT Support,High,Portal,4,5.9,False,3,2026-12-07,synthetic sample
+92,MFA prompt loops on new phone after update,Account & Access,IT Support,Medium,Email,6,2.4,False,4,2026-12-08,synthetic sample
+93,Locked out of finance system for new starter,Account & Access,Technical Support,High,Chat,3,1.7,False,5,2026-12-09,synthetic sample
+94,New starter account not created on laptop,Account & Access,IT Support,Medium,Phone,8,6.1,False,3,2026-12-10,synthetic sample
+95,VPN drops every ten minutes again today,Network & VPN,Technical Support,High,Walk-up,5,4.7,False,4,2026-12-11,synthetic sample
+96,Office wifi dead zone on floor two for remote worker,Network & VPN,IT Support,Medium,Portal,12,13.4,False,5,2026-12-12,synthetic sample
+97,Remote desktop cannot reach server,Network & VPN,Technical Support,High,Email,6,7.8,False,3,2026-12-13,synthetic sample
+98,Slow network for whole team for finance team,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,3.0,False,4,2026-12-14,synthetic sample
+99,Laptop battery swelling in head office,Hardware,IT Support,High,Phone,24,9.6,False,5,2026-12-15,synthetic sample
+100,Broken monitor flickering after update,Hardware,IT Support,Low,Walk-up,48,27.8,True,3,2026-12-16,synthetic sample
+101,Printer jam and toner error for new starter,Hardware,Customer Service,Low,Portal,24,18.2,False,4,2026-12-17,synthetic sample
+102,Docking station not charging laptop on laptop,Hardware,IT Support,Medium,Email,24,22.6,False,5,2026-12-18,synthetic sample
+103,Excel crashes opening large file again today,Software & Apps,Product Support,Medium,Chat,12,13.4,False,3,2026-12-19,synthetic sample
+104,CRM update failed to install for remote worker,Software & Apps,Product Support,High,Phone,8,10.4,False,4,2026-12-20,synthetic sample
+105,Browser extension blocks portal,Software & Apps,Technical Support,Low,Walk-up,24,35.5,False,5,2026-12-21,synthetic sample
+106,Payroll app error on submit for finance team,Software & Apps,Product Support,Critical,Portal,4,1.6,False,3,2026-12-22,synthetic sample
+107,Outlook not sending email in head office,Email & Collaboration,IT Support,High,Email,4,2.3,False,4,2026-12-23,synthetic sample
+108,Teams meeting audio echo after update,Email & Collaboration,Customer Service,Low,Chat,24,18.2,False,5,2026-12-24,synthetic sample
+109,Shared mailbox permissions missing for new starter,Email & Collaboration,IT Support,Medium,Phone,8,7.5,False,3,2026-12-25,synthetic sample
+110,Calendar invites going to spam on laptop,Email & Collaboration,Technical Support,Medium,Walk-up,12,13.4,False,4,2026-12-26,synthetic sample
+111,Suspicious phishing email reported again today,Security,Security,Critical,Portal,1,1.3,True,5,2026-12-27,synthetic sample
+112,Malware alert on workstation for remote worker,Security,Security,Critical,Email,2,3.0,False,3,2026-12-28,synthetic sample
+113,USB device blocked by policy,Security,Security,Low,Chat,24,9.6,False,4,2026-12-01,synthetic sample
+114,Possible account compromise sign in abroad for finance team,Security,Security,Critical,Phone,1,0.6,False,5,2026-12-02,synthetic sample
+115,Whole site system outage in head office,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,0.8,False,3,2026-12-03,synthetic sample
+116,Payment service down for customers after update,Service Outage,Service Outages and Maintenance,Critical,Portal,2,1.9,False,4,2026-12-04,synthetic sample
+117,Intermittent portal outage for new starter,Service Outage,Technical Support,High,Email,4,4.5,False,5,2026-12-05,synthetic sample
+118,How to request software licence on laptop,How-To & Training,Customer Service,Low,Chat,48,62.4,False,3,2026-12-06,synthetic sample
+119,Training for new dashboard again today,How-To & Training,Customer Service,Low,Phone,72,106.6,False,4,2026-12-07,synthetic sample
+120,Guide to set up email signature for remote worker,How-To & Training,Customer Service,Low,Walk-up,48,19.2,False,5,2026-12-08,synthetic sample
+121,Cannot sign in after password reset,Account & Access,IT Support,High,Portal,4,2.3,False,3,2026-12-09,synthetic sample
+122,MFA prompt loops on new phone for finance team,Account & Access,IT Support,Medium,Email,6,4.6,True,4,2026-12-10,synthetic sample
+123,Locked out of finance system in head office,Account & Access,Technical Support,High,Chat,3,2.8,False,5,2026-12-11,synthetic sample
+124,New starter account not created after update,Account & Access,IT Support,Medium,Phone,8,9.0,False,3,2026-12-12,synthetic sample
+125,VPN drops every ten minutes for new starter,Network & VPN,Technical Support,High,Walk-up,5,6.5,False,4,2026-12-13,synthetic sample
+126,Office wifi dead zone on floor two on laptop,Network & VPN,IT Support,Medium,Portal,12,17.8,False,5,2026-12-14,synthetic sample
+127,Remote desktop cannot reach server again today,Network & VPN,Technical Support,High,Email,6,2.4,False,3,2026-12-15,synthetic sample
+128,Slow network for whole team for remote worker,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,1.2,False,4,2026-12-16,synthetic sample
+129,Laptop battery swelling,Hardware,IT Support,High,Phone,24,18.2,False,5,2026-12-17,synthetic sample
+130,Broken monitor flickering for finance team,Hardware,IT Support,Low,Walk-up,48,45.1,False,3,2026-12-18,synthetic sample
+131,Printer jam and toner error in head office,Hardware,Customer Service,Low,Portal,24,26.9,False,4,2026-12-19,synthetic sample
+132,Docking station not charging laptop after update,Hardware,IT Support,Medium,Email,24,31.2,False,5,2026-12-20,synthetic sample
+133,Excel crashes opening large file for new starter,Software & Apps,Product Support,Medium,Chat,12,17.8,True,3,2026-12-21,synthetic sample
+134,CRM update failed to install on laptop,Software & Apps,Product Support,High,Phone,8,3.2,False,4,2026-12-22,synthetic sample
+135,Browser extension blocks portal again today,Software & Apps,Technical Support,Low,Walk-up,24,13.9,False,5,2026-12-23,synthetic sample
+136,Payroll app error on submit for remote worker,Software & Apps,Product Support,Critical,Portal,4,3.0,False,3,2026-12-24,synthetic sample
+137,Outlook not sending email,Email & Collaboration,IT Support,High,Email,4,3.8,False,4,2026-12-25,synthetic sample
+138,Teams meeting audio echo for finance team,Email & Collaboration,Customer Service,Low,Chat,24,26.9,False,5,2026-12-26,synthetic sample
+139,Shared mailbox permissions missing in head office,Email & Collaboration,IT Support,Medium,Phone,8,10.4,False,3,2026-12-27,synthetic sample
+140,Calendar invites going to spam after update,Email & Collaboration,Technical Support,Medium,Walk-up,12,17.8,False,4,2026-12-28,synthetic sample
+141,Suspicious phishing email reported for new starter,Security,Security,Critical,Portal,1,0.4,False,5,2026-12-01,synthetic sample
+142,Malware alert on workstation on laptop,Security,Security,Critical,Email,2,1.2,False,3,2026-12-02,synthetic sample
+143,USB device blocked by policy again today,Security,Security,Low,Chat,24,18.2,False,4,2026-12-03,synthetic sample
+144,Possible account compromise sign in abroad for remote worker,Security,Security,Critical,Phone,1,0.9,True,5,2026-12-04,synthetic sample
+145,Whole site system outage,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,1.1,False,3,2026-12-05,synthetic sample
+146,Payment service down for customers for finance team,Service Outage,Service Outages and Maintenance,Critical,Portal,2,2.6,False,4,2026-12-06,synthetic sample
+147,Intermittent portal outage in head office,Service Outage,Technical Support,High,Email,4,5.9,False,5,2026-12-07,synthetic sample
+148,How to request software licence after update,How-To & Training,Customer Service,Low,Chat,48,19.2,False,3,2026-12-08,synthetic sample
+149,Training for new dashboard for new starter,How-To & Training,Customer Service,Low,Phone,72,41.8,False,4,2026-12-09,synthetic sample
+150,Guide to set up email signature on laptop,How-To & Training,Customer Service,Low,Walk-up,48,36.5,False,5,2026-12-10,synthetic sample
+151,Cannot sign in after password reset again today,Account & Access,IT Support,High,Portal,4,3.8,False,3,2026-12-11,synthetic sample
+152,MFA prompt loops on new phone for remote worker,Account & Access,IT Support,Medium,Email,6,6.7,False,4,2026-12-12,synthetic sample
+153,Locked out of finance system,Account & Access,Technical Support,High,Chat,3,3.9,False,5,2026-12-13,synthetic sample
+154,New starter account not created for finance team,Account & Access,IT Support,Medium,Phone,8,11.8,False,3,2026-12-14,synthetic sample
+155,VPN drops every ten minutes in head office,Network & VPN,Technical Support,High,Walk-up,5,2.0,True,4,2026-12-15,synthetic sample
+156,Office wifi dead zone on floor two after update,Network & VPN,IT Support,Medium,Portal,12,7.0,False,5,2026-12-16,synthetic sample
+157,Remote desktop cannot reach server for new starter,Network & VPN,Technical Support,High,Email,6,4.6,False,3,2026-12-17,synthetic sample
+158,Slow network for whole team on laptop,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,1.9,False,4,2026-12-18,synthetic sample
+159,Laptop battery swelling again today,Hardware,IT Support,High,Phone,24,26.9,False,5,2026-12-19,synthetic sample
+160,Broken monitor flickering for remote worker,Hardware,IT Support,Low,Walk-up,48,62.4,False,3,2026-12-20,synthetic sample
+161,Printer jam and toner error,Hardware,Customer Service,Low,Portal,24,35.5,False,4,2026-12-21,synthetic sample
+162,Docking station not charging laptop for finance team,Hardware,IT Support,Medium,Email,24,9.6,False,5,2026-12-22,synthetic sample
+163,Excel crashes opening large file in head office,Software & Apps,Product Support,Medium,Chat,12,7.0,False,3,2026-12-23,synthetic sample
+164,CRM update failed to install after update,Software & Apps,Product Support,High,Phone,8,6.1,False,4,2026-12-24,synthetic sample
+165,Browser extension blocks portal for new starter,Software & Apps,Technical Support,Low,Walk-up,24,22.6,False,5,2026-12-25,synthetic sample
+166,Payroll app error on submit on laptop,Software & Apps,Product Support,Critical,Portal,4,4.5,True,3,2026-12-26,synthetic sample
+167,Outlook not sending email again today,Email & Collaboration,IT Support,High,Email,4,5.2,False,4,2026-12-27,synthetic sample
+168,Teams meeting audio echo for remote worker,Email & Collaboration,Customer Service,Low,Chat,24,35.5,False,5,2026-12-28,synthetic sample
+169,Shared mailbox permissions missing,Email & Collaboration,IT Support,Medium,Phone,8,3.2,False,3,2026-12-01,synthetic sample
+170,Calendar invites going to spam for finance team,Email & Collaboration,Technical Support,Medium,Walk-up,12,7.0,False,4,2026-12-02,synthetic sample
+171,Suspicious phishing email reported in head office,Security,Security,Critical,Portal,1,0.8,False,5,2026-12-03,synthetic sample
+172,Malware alert on workstation after update,Security,Security,Critical,Email,2,1.9,False,3,2026-12-04,synthetic sample
+173,USB device blocked by policy for new starter,Security,Security,Low,Chat,24,26.9,False,4,2026-12-05,synthetic sample
+174,Possible account compromise sign in abroad on laptop,Security,Security,Critical,Phone,1,1.3,False,5,2026-12-06,synthetic sample
+175,Whole site system outage again today,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,1.5,False,3,2026-12-07,synthetic sample
+176,Payment service down for customers for remote worker,Service Outage,Service Outages and Maintenance,Critical,Portal,2,0.8,False,4,2026-12-08,synthetic sample
+177,Intermittent portal outage,Service Outage,Technical Support,High,Email,4,2.3,True,5,2026-12-09,synthetic sample
+178,How to request software licence for finance team,How-To & Training,Customer Service,Low,Chat,48,36.5,False,3,2026-12-10,synthetic sample
+179,Training for new dashboard in head office,How-To & Training,Customer Service,Low,Phone,72,67.7,False,4,2026-12-11,synthetic sample
+180,Guide to set up email signature after update,How-To & Training,Customer Service,Low,Walk-up,48,53.8,False,5,2026-12-12,synthetic sample
+181,Cannot sign in after password reset for new starter,Account & Access,IT Support,High,Portal,4,5.2,False,3,2026-12-13,synthetic sample
+182,MFA prompt loops on new phone on laptop,Account & Access,IT Support,Medium,Email,6,8.9,False,4,2026-12-14,synthetic sample
+183,Locked out of finance system again today,Account & Access,Technical Support,High,Chat,3,1.2,False,5,2026-12-15,synthetic sample
+184,New starter account not created for remote worker,Account & Access,IT Support,Medium,Phone,8,4.6,False,3,2026-12-16,synthetic sample
+185,VPN drops every ten minutes,Network & VPN,Technical Support,High,Walk-up,5,3.8,False,4,2026-12-17,synthetic sample
+186,Office wifi dead zone on floor two for finance team,Network & VPN,IT Support,Medium,Portal,12,11.3,False,5,2026-12-18,synthetic sample
+187,Remote desktop cannot reach server in head office,Network & VPN,Technical Support,High,Email,6,6.7,False,3,2026-12-19,synthetic sample
+188,Slow network for whole team after update,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,2.6,True,4,2026-12-20,synthetic sample
+189,Laptop battery swelling for new starter,Hardware,IT Support,High,Phone,24,35.5,False,5,2026-12-21,synthetic sample
+190,Broken monitor flickering on laptop,Hardware,IT Support,Low,Walk-up,48,19.2,False,3,2026-12-22,synthetic sample
+191,Printer jam and toner error again today,Hardware,Customer Service,Low,Portal,24,13.9,False,4,2026-12-23,synthetic sample
+192,Docking station not charging laptop for remote worker,Hardware,IT Support,Medium,Email,24,18.2,False,5,2026-12-24,synthetic sample
+193,Excel crashes opening large file,Software & Apps,Product Support,Medium,Chat,12,11.3,False,3,2026-12-25,synthetic sample
+194,CRM update failed to install for finance team,Software & Apps,Product Support,High,Phone,8,9.0,False,4,2026-12-26,synthetic sample
+195,Browser extension blocks portal in head office,Software & Apps,Technical Support,Low,Walk-up,24,31.2,False,5,2026-12-27,synthetic sample
+196,Payroll app error on submit after update,Software & Apps,Product Support,Critical,Portal,4,5.9,False,3,2026-12-28,synthetic sample
+197,Outlook not sending email for new starter,Email & Collaboration,IT Support,High,Email,4,1.6,False,4,2026-12-01,synthetic sample
+198,Teams meeting audio echo on laptop,Email & Collaboration,Customer Service,Low,Chat,24,13.9,False,5,2026-12-02,synthetic sample
+199,Shared mailbox permissions missing again today,Email & Collaboration,IT Support,Medium,Phone,8,6.1,True,3,2026-12-03,synthetic sample
+200,Calendar invites going to spam for remote worker,Email & Collaboration,Technical Support,Medium,Walk-up,12,11.3,False,4,2026-12-04,synthetic sample
+201,Suspicious phishing email reported,Security,Security,Critical,Portal,1,1.1,False,5,2026-12-05,synthetic sample
+202,Malware alert on workstation for finance team,Security,Security,Critical,Email,2,2.6,False,3,2026-12-06,synthetic sample
+203,USB device blocked by policy in head office,Security,Security,Low,Chat,24,35.5,False,4,2026-12-07,synthetic sample
+204,Possible account compromise sign in abroad after update,Security,Security,Critical,Phone,1,0.4,False,5,2026-12-08,synthetic sample
+205,Whole site system outage for new starter,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,0.6,False,3,2026-12-09,synthetic sample
+206,Payment service down for customers on laptop,Service Outage,Service Outages and Maintenance,Critical,Portal,2,1.5,False,4,2026-12-10,synthetic sample
+207,Intermittent portal outage again today,Service Outage,Technical Support,High,Email,4,3.8,False,5,2026-12-11,synthetic sample
+208,How to request software licence for remote worker,How-To & Training,Customer Service,Low,Chat,48,53.8,False,3,2026-12-12,synthetic sample
+209,Training for new dashboard,How-To & Training,Customer Service,Low,Phone,72,93.6,False,4,2026-12-13,synthetic sample
+210,Guide to set up email signature for finance team,How-To & Training,Customer Service,Low,Walk-up,48,71.0,True,5,2026-12-14,synthetic sample
+211,Cannot sign in after password reset in head office,Account & Access,IT Support,High,Portal,4,1.6,False,3,2026-12-15,synthetic sample
+212,MFA prompt loops on new phone after update,Account & Access,IT Support,Medium,Email,6,3.5,False,4,2026-12-16,synthetic sample
+213,Locked out of finance system for new starter,Account & Access,Technical Support,High,Chat,3,2.3,False,5,2026-12-17,synthetic sample
+214,New starter account not created on laptop,Account & Access,IT Support,Medium,Phone,8,7.5,False,3,2026-12-18,synthetic sample
+215,VPN drops every ten minutes again today,Network & VPN,Technical Support,High,Walk-up,5,5.6,False,4,2026-12-19,synthetic sample
+216,Office wifi dead zone on floor two for remote worker,Network & VPN,IT Support,Medium,Portal,12,15.6,False,5,2026-12-20,synthetic sample
+217,Remote desktop cannot reach server,Network & VPN,Technical Support,High,Email,6,8.9,False,3,2026-12-21,synthetic sample
+218,Slow network for whole team for finance team,Network & VPN,Service Outages and Maintenance,Critical,Chat,2,0.8,False,4,2026-12-22,synthetic sample
+219,Laptop battery swelling in head office,Hardware,IT Support,High,Phone,24,13.9,False,5,2026-12-23,synthetic sample
+220,Broken monitor flickering after update,Hardware,IT Support,Low,Walk-up,48,36.5,False,3,2026-12-24,synthetic sample
+221,Printer jam and toner error for new starter,Hardware,Customer Service,Low,Portal,24,22.6,True,4,2026-12-25,synthetic sample
+222,Docking station not charging laptop on laptop,Hardware,IT Support,Medium,Email,24,26.9,False,5,2026-12-26,synthetic sample
+223,Excel crashes opening large file again today,Software & Apps,Product Support,Medium,Chat,12,15.6,False,3,2026-12-27,synthetic sample
+224,CRM update failed to install for remote worker,Software & Apps,Product Support,High,Phone,8,11.8,False,4,2026-12-28,synthetic sample
+225,Browser extension blocks portal,Software & Apps,Technical Support,Low,Walk-up,24,9.6,False,5,2026-12-01,synthetic sample
+226,Payroll app error on submit for finance team,Software & Apps,Product Support,Critical,Portal,4,2.3,False,3,2026-12-02,synthetic sample
+227,Outlook not sending email in head office,Email & Collaboration,IT Support,High,Email,4,3.0,False,4,2026-12-03,synthetic sample
+228,Teams meeting audio echo after update,Email & Collaboration,Customer Service,Low,Chat,24,22.6,False,5,2026-12-04,synthetic sample
+229,Shared mailbox permissions missing for new starter,Email & Collaboration,IT Support,Medium,Phone,8,9.0,False,3,2026-12-05,synthetic sample
+230,Calendar invites going to spam on laptop,Email & Collaboration,Technical Support,Medium,Walk-up,12,15.6,False,4,2026-12-06,synthetic sample
+231,Suspicious phishing email reported again today,Security,Security,Critical,Portal,1,1.5,False,5,2026-12-07,synthetic sample
+232,Malware alert on workstation for remote worker,Security,Security,Critical,Email,2,0.8,True,3,2026-12-08,synthetic sample
+233,USB device blocked by policy,Security,Security,Low,Chat,24,13.9,False,4,2026-12-09,synthetic sample
+234,Possible account compromise sign in abroad for finance team,Security,Security,Critical,Phone,1,0.8,False,5,2026-12-10,synthetic sample
+235,Whole site system outage in head office,Service Outage,Service Outages and Maintenance,Critical,Walk-up,1,0.9,False,3,2026-12-11,synthetic sample
+236,Payment service down for customers after update,Service Outage,Service Outages and Maintenance,Critical,Portal,2,2.2,False,4,2026-12-12,synthetic sample
+237,Intermittent portal outage for new starter,Service Outage,Technical Support,High,Email,4,5.2,False,5,2026-12-13,synthetic sample
+238,How to request software licence on laptop,How-To & Training,Customer Service,Low,Chat,48,71.0,False,3,2026-12-14,synthetic sample
+239,Training for new dashboard again today,How-To & Training,Customer Service,Low,Phone,72,28.8,False,4,2026-12-15,synthetic sample
+240,Guide to set up email signature for remote worker,How-To & Training,Customer Service,Low,Walk-up,48,27.8,False,5,2026-12-16,synthetic sample

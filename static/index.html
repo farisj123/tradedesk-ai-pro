@@ -1,0 +1,67 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeDesk AI Pro — Kaggle IT Helpdesk Analytics</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/logo.svg">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css"></head>
+<body><header><a class="brand" href="/"><img src="/logo.svg" alt="TradeDesk AI Pro logo" width="44" height="44">
+<span>TradeDesk AI Pro</span></a>
+<nav><a href="#dashboard">Dashboard</a><a href="#classify">Classify</a><a href="#models">Models</a>
+<a href="#datasets">Datasets</a><a href="/privacy">Privacy</a>
+<button id="signinBtn">Sign in</button><button id="signupBtn">Sign up</button>
+<button id="signoutBtn" hidden>Sign out</button></nav></header>
+<main>
+<section class="hero"><img src="/logo.svg" alt="" width="96" height="96">
+<h1>See every helpdesk ticket clearly.</h1>
+<p>Big dashboard analytics, three explainable AI models and exportable reports,
+built on licensed Kaggle dataset schemas. Bundled rows are labelled synthetic sample data.</p>
+<p id="me" role="status"></p><div id="kpis" class="kpis"></div></section>
+
+<section id="dashboard"><h2>Analytics dashboard</h2><div id="charts" class="grid"></div>
+<h3>Ticket volume trend (sample)</h3><div id="trend" class="trend"></div>
+<p id="forecast"></p></section>
+
+<section id="classify"><h2>Classify a ticket</h2>
+<form id="classifyForm"><label>Ticket title <input name="title" required maxlength="300"
+placeholder="e.g. VPN drops for whole team"></label>
+<label>Channel <select name="channel"><option>Portal</option><option>Email</option>
+<option>Chat</option><option>Phone</option><option>Walk-up</option></select></label>
+<label>Impact <select name="impact"><option value="person">One person</option>
+<option value="team" selected>Team</option><option value="organisation">Organisation</option></select></label>
+<button>Classify</button> <button type="button" id="saveBtn">Classify &amp; save (sign in)</button></form>
+<pre id="classifyOut" aria-live="polite"></pre></section>
+
+<section id="models"><h2>Models &amp; reports</h2><div id="modelCards" class="grid"></div>
+<p><button id="reportBtn">View report (sign in)</button>
+<a class="btn" href="/api/report.csv">Download CSV report (sign in)</a></p>
+<pre id="reportOut"></pre></section>
+
+<section id="tickets"><h2>My saved tickets</h2><div id="ticketList">Sign in to see saved tickets.</div></section>
+
+<section id="datasets"><h2>Kaggle datasets &amp; licences</h2><div id="datasetList" class="grid"></div>
+<p>Attribution is kept in the app, README and reports. No Kaggle rows or real customer data are bundled;
+sample rows are original synthetic data in the same schemas. Download the licensed datasets from Kaggle
+with your own account to retrain on full data.</p></section>
+
+<section id="auth"><h2>Account</h2>
+<form id="signupForm"><h3>Sign up</h3><input name="name" placeholder="Name" required>
+<input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password (8+)" required minlength="8">
+<button>Create account</button></form>
+<form id="signinForm"><h3>Sign in</h3><input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+<form id="forgotForm"><h3>Forgot password</h3><input name="email" type="email" placeholder="Registered email" required>
+<button>Send reset code</button></form>
+<form id="resetForm"><h3>Reset password</h3><input name="email" type="email" placeholder="Email" required>
+<input name="code" placeholder="Reset code" required>
+<input name="password" type="password" placeholder="New password (8+)" required minlength="8">
+<button>Reset</button></form>
+<p>Demo (labelled): demo@tradedeskai.app / DemoUser2026! · admin@tradedeskai.app / DemoAdmin2026!</p>
+<pre id="authOut" aria-live="polite"></pre></section>
+
+<section id="chat"><h2>Assistant</h2><form id="chatForm">
+<input name="message" placeholder="Ask about datasets, models, SLA…" required><button>Ask</button></form>
+<pre id="chatOut"></pre></section>
+</main>
+<footer><img src="/logo.svg" alt="" width="28" height="28"> TradeDesk AI Pro ·
+© 2026 Faris Ali Javed · <a href="/privacy">Privacy</a> · Demo — sample data, no real tickets.</footer>
+<script src="/app.js"></script></body></html>
