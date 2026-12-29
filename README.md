@@ -5,51 +5,43 @@
 © 2026 Faris Ali Javed. All rights reserved.
 
 UK trades problem: on site, phone ringing, customer rings the next number
-instead of leaving voicemail. TradeDesk AI Pro is the solution — instant
-auto-reply draft, AI lead scoring (0-100, hottest-first), booking queue
-(New/Replied/Booked/Won/Lost), missed-call revenue calculator, trades
-chatbot (gas emergency guidance), plus ITSM analytics structured around
-the five IT management activities on licensed Kaggle schemas.
-Simulated demo: no real calls, SMS or WhatsApp messages are sent.
+instead of leaving voicemail. TradeDesk AI Pro is the solution — missed
+calls and messages become scored leads, the reply is sent by SMS, WhatsApp
+or email, and jobs are booked hottest-first (New/Replied/Booked/Won/Lost),
+with a revenue calculator, trades assistant, and ITSM analytics structured
+around the five IT management activities.
+
+## Production backend
+- **Auth** — sign-up with email verification code, sign-in, forgot/reset,
+  already-registered guard, PBKDF2 passwords (10+ characters), hashed
+  revocable sessions, login/reset rate limits. No seeded accounts.
+- **Database** — PostgreSQL when `DATABASE_URL` is set (psycopg), SQLite
+  at `DATABASE_PATH` for local development. Schema migrates automatically;
+  accounts from earlier versions keep working.
+- **Email** — Brevo (`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`) or SMTP
+  (`SMTP_HOST`, `SMTP_FROM`, …) for verification, reset codes and lead alerts.
+- **SMS / WhatsApp** — Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`,
+  `TWILIO_FROM_NUMBER`, `TWILIO_WHATSAPP_FROM`) or Meta WhatsApp Cloud API
+  (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`). Sends return
+  `not_configured` until keys are set — nothing is faked.
+- **Webhooks** — `POST /api/webhooks/missed-call` with a per-business
+  `X-TradeDesk-Key` (create it in Integrations), plus Twilio voice/message
+  webhooks at `/api/webhooks/twilio/voice` and `/api/webhooks/twilio/message`
+  (signature-validated, routed by your business number). With auto-reply on,
+  the customer gets the reply immediately.
+- **Privacy/security** — customer contact stored only with consent,
+  owner/admin-only leads and tickets, admin-only audit, aggregate-only
+  public stats, bank/password/code rejection, CSP/security headers,
+  text scored locally, `/privacy` page.
+
+See `.env.example` for every key and `DEPLOY.md` for go-live steps.
 
 ## Kaggle datasets (licensed)
-Designed around licensed Kaggle schemas — see `data/README.md`:
+Classifier design follows licensed Kaggle schemas — see `data/README.md`:
 - Customer IT Support - Ticket Dataset (Tobias Bueck) — CC BY 4.0, attribution kept
 - ITSM Dataset — CC0: Public Domain
 - Incident Response Log (ServiceNow) — CC0: Public Domain
 
-Bundled rows are original synthetic sample data in those schemas, labelled
-sample. No Kaggle rows, real customers or personal data are included.
-Download the full licensed datasets from Kaggle with your own account to retrain.
-
-## Features
-- Professional mobile-first UI structured around the five IT management
-  activities: IT Planning, Solution Delivery, IT Operations,
-  Security & Resilience and Continual Improvement — each lane shows its
-  flow steps, outcome (alignment / delivery / support / readiness / value)
-  and where that activity lives in TradeDesk
-- Dashboard: KPIs, category/queue/priority/channel bars, trend, forecast, top SLA risks
-- Human-readable classify results (confidence tiles, SLA risk meter, reasons,
-  next steps) and report summaries — no raw JSON in the interface
-- Classify & save tickets; status flow New → Triaged → In Progress → Resolved/Closed
-- Reports: signed-in JSON report and CSV download; chatbot (never asks for passwords)
-- Auth: sign-up/sign-in/forgot/reset, already-registered guard, demo accounts labelled
-- Privacy/security: PBKDF2 passwords, hashed reset codes, HttpOnly SameSite cookies,
-  CSP/security headers, sensitive data rejected and not stored, creator/admin-only
-  tickets, admin-only audit, aggregate-only public stats, text scored locally,
-  Brevo email to the registered user only (demo addresses skipped), `/privacy` page
-- Professional logo in header, footer, favicon, Apple touch icon, PWA manifest and README
-
-## Demo accounts (labelled demo data)
-- Demo analyst: demo@tradedeskai.app / DemoUser2026!
-- Demo admin: admin@tradedeskai.app / DemoAdmin2026!
-
 ## Run
-`python app.py` (stdlib only). Env: `ADMIN_EMAILS`, `BREVO_API_KEY`,
-`BREVO_SENDER_EMAIL`, `SECURE_COOKIES=1`, `PORT`.
+`pip install -r requirements.txt && python app.py`
 Tests: `python -m unittest discover -s tests`
-
-## Honest limits
-Demo on labelled synthetic sample data; model metrics are sample hold-out
-figures, not production accuracy. No live ITSM/ServiceNow integration.
-Free Render SQLite data can reset on redeploy/restart.

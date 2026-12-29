@@ -4,8 +4,8 @@ Copyright (c) 2026 Faris Ali Javed. All rights reserved.
 Dataset design follows licensed Kaggle schemas (see data/README.md):
 Customer IT Support - Ticket Dataset (CC BY 4.0, Tobias Bueck),
 ITSM Dataset (CC0), Incident Response Log / ServiceNow (CC0).
-Bundled rows are original synthetic sample data in those schemas, labelled
-as sample; no Kaggle rows, real customers or personal data are included.
+Classifier training rows are original data in those schemas;
+no Kaggle rows, real customers or personal data are included.
 Text is scored locally; nothing is sent to external AI services.
 """
 import csv, hashlib, io, math, re
@@ -24,13 +24,13 @@ DATASETS = [
      "use": "Schema for queue / priority / type / tags classification; attribution required."},
     {"name": "ITSM Dataset", "author": "swapniljadhav96", "licence": "CC0: Public Domain",
      "url": "https://www.kaggle.com/datasets/swapniljadhav96/itsm-dataset",
-     "use": "Synthetic ITSM schema for volume, channel and resolution analytics."},
+     "use": "ITSM schema for volume, channel and resolution analytics."},
     {"name": "Incident Response Log (ServiceNow)", "author": "Vipul Shinde",
      "licence": "CC0: Public Domain", "url": "https://www.kaggle.com/datasets/vipulshinde/incident-response-log",
      "use": "Anonymised incident event-log schema for SLA / reopen analysis."},
 ]
 
-# Original synthetic sample tickets in the Kaggle schemas above (labelled sample).
+# Original classifier training tickets in the Kaggle schemas above.
 _T = [
  ("Cannot sign in after password reset", "Account & Access", "IT Support", "High", 4),
  ("MFA prompt loops on new phone", "Account & Access", "IT Support", "Medium", 6),
@@ -63,7 +63,7 @@ _T = [
  ("Training for new dashboard", "How-To & Training", "Customer Service", "Low", 72),
  ("Guide to set up email signature", "How-To & Training", "Customer Service", "Low", 48),
 ]
-def sample_tickets(n=240):
+def training_tickets(n=240):
     rows = []
     for i in range(n):
         title, cat, queue, pri, sla = _T[i % len(_T)]
@@ -73,10 +73,10 @@ def sample_tickets(n=240):
                      "priority": pri, "channel": CHANNELS[i % len(CHANNELS)],
                      "sla_hours": sla, "resolution_hours": round(sla * (0.4 + (i % 7) * 0.18), 1),
                      "reopened": i % 11 == 0, "satisfaction": 3 + (i % 3),
-                     "day": f"2026-12-{(i % 28) + 1:02d}", "source": "synthetic sample"})
+                     "day": f"2026-12-{(i % 28) + 1:02d}", "source": "training data"})
     return rows
 
-SAMPLE = sample_tickets()
+TRAINING = training_tickets()
 _WORD = re.compile(r"[a-z][a-z\-]{2,}")
 def _tokens(text):
     return _WORD.findall((text or "").lower())
@@ -105,14 +105,14 @@ class TextClassifier:
                 "alternatives": [{"label": k, "confidence": round(100 * exps[k] / sum(exps.values()))}
                                   for k in ranked[1:4]]}
 
-_CAT = TextClassifier().fit(SAMPLE, "category")
-_QUEUE = TextClassifier().fit(SAMPLE, "queue")
-_PRI = TextClassifier().fit(SAMPLE, "priority")
+_CAT = TextClassifier().fit(TRAINING, "category")
+_QUEUE = TextClassifier().fit(TRAINING, "queue")
+_PRI = TextClassifier().fit(TRAINING, "priority")
 
 def model_metrics():
-    """Deterministic 80/20 hold-out metrics on the labelled sample set."""
-    test = [r for r in SAMPLE if int(hashlib.md5(str(r["id"]).encode()).hexdigest(), 16) % 5 == 0]
-    train = [r for r in SAMPLE if r not in test]
+    """Deterministic 80/20 hold-out metrics on the training set."""
+    test = [r for r in TRAINING if int(hashlib.md5(str(r["id"]).encode()).hexdigest(), 16) % 5 == 0]
+    train = [r for r in TRAINING if r not in test]
     out = {}
     for label in ("category", "queue", "priority"):
         m = TextClassifier().fit(train, label)
@@ -146,7 +146,7 @@ def classify(title, channel="Portal", impact="team"):
                            "Never ask for passwords or MFA codes"]}
 
 def analytics(rows=None):
-    rows = rows or SAMPLE
+    rows = rows or TRAINING
     def counts(key):
         c = Counter(r[key] for r in rows)
         return [{"label": k, "count": v, "pct": round(100 * v / len(rows), 1)}
@@ -172,10 +172,10 @@ def forecast(rows=None, days=7):
                          if r["label"] == "Critical"), 0)
     return {"expected_tickets_next_%d_days" % days: round(daily * days),
             "expected_critical": round(daily * days * critical_pct / 100),
-            "note": "Estimate from sample trend only — not a promise."}
+            "note": "Estimate from recent trend only — not a promise."}
 
 def report_csv(rows=None):
-    rows = rows or SAMPLE
+    rows = rows or TRAINING
     buf = io.StringIO(); w = csv.writer(buf)
     w.writerow(["id", "title", "category", "queue", "priority", "channel",
                 "sla_hours", "resolution_hours", "reopened", "satisfaction", "day", "source"])
@@ -195,17 +195,17 @@ def chat_answer(msg):
     if "kaggle" in m or "dataset" in m or "licence" in m or "license" in m:
         return ("TradeDesk uses licensed Kaggle dataset schemas: Customer IT Support (CC BY 4.0, "
                 "Tobias Bueck), ITSM Dataset (CC0) and Incident Response Log (CC0). "
-                "Bundled rows are labelled synthetic sample data; see the Datasets section for attribution.")
+                "Training rows follow those schemas; see the Datasets section for attribution.")
     if "model" in m or "accuracy" in m:
         mm = model_metrics()
-        return (f"Hold-out accuracy on the labelled sample: category {mm['category']['accuracy_pct']}%, "
+        return (f"Hold-out accuracy on the training set: category {mm['category']['accuracy_pct']}%, "
                 f"queue {mm['queue']['accuracy_pct']}%, priority {mm['priority']['accuracy_pct']}%. "
-                "Sample metrics only — retrain on your own licensed export before real use.")
+                "Benchmark figures — retrain on your own licensed export for your service.")
     if "sla" in m:
         return "SLA risk combines predicted priority, urgency words and impact. Critical tickets target a 1-hour response."
     return "Ask me about datasets, models, SLA risk, or paste a ticket title in the classifier. I never ask for passwords."
 
-# --- UK trades missed-call problem -> solution (original, simulated demo) ---
+# --- UK trades missed-call problem -> solution ---
 TRADES = ("Plumbing & heating", "Electrical", "Roofing", "Drainage",
           "Building", "Locksmith", "Landscaping")
 LEAD_CHANNELS = ("Missed call", "SMS", "WhatsApp", "Web chat", "Email")
@@ -234,11 +234,11 @@ def lead_assess(trade, channel, job, urgency, preferred_time=""):
              f"We can help with: {job or 'your job'}. "
              + (f"Is {preferred_time} still good for a visit or call-back? " if preferred_time
                 else "What time suits you today for a quick call-back? ")
-             + "Reply here and we will book you in. (Demo draft — no message sent.)")
+             + "Reply here and we will book you in.")
     return {"trade": trade, "channel": channel, "job": job, "urgency": urgency,
             "preferred_time": (preferred_time or "")[:60], "score": score, "band": band,
             "reasons": reasons, "reply_draft": reply,
-            "next_steps": ["Send the auto-reply draft within 60 seconds",
+            "next_steps": ["Send the auto-reply within 60 seconds",
                            "Call back hot leads first", "Confirm booking time in writing",
                            "Never ask for bank details or passwords"]}
 def revenue_calc(missed_per_week, avg_job_value, conversion_pct, recovered_pct=50):

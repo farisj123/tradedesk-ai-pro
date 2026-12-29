@@ -1,12 +1,20 @@
 # LinkedIn draft (show Faris exact wording before posting)
-I built TradeDesk AI Pro — an IT helpdesk analytics dashboard using licensed
-Kaggle dataset schemas (CC BY 4.0 with attribution, plus CC0 datasets).
 
-It includes category/queue/priority/channel analytics, SLA breach and reopen
-rates, a volume forecast, three explainable text models with hold-out metrics,
-instant ticket classification with SLA risk, and CSV/JSON reports.
-Privacy first: text is scored locally, sensitive data is rejected, and the
-bundled data is labelled synthetic sample data.
+I built TradeDesk AI Pro 🔧
 
-Live: [add after live test] · GitHub: [add after push]
-#ITSupport #ServiceDesk #AI #DataAnalytics #Kaggle
+UK trades firms lose jobs when calls are missed on site — the customer
+rings the next number instead of leaving voicemail.
+
+TradeDesk AI Pro turns missed calls and messages into scored leads:
+instant auto-reply by SMS, WhatsApp or email, a booking queue
+(New → Replied → Booked → Won/Lost) sorted hottest-first, a revenue
+calculator, and a trades assistant — with real sign-up, email
+verification, a production database and messaging APIs.
+
+Structured around the five ITSM activities: IT Planning, Solution
+Delivery, IT Operations, Security & Resilience and Continual Improvement.
+
+Live: https://tradedesk-ai-pro.onrender.com
+GitHub: https://github.com/farisj123/tradedesk-ai-pro
+
+#ITSupport #ServiceDesk #AI #Automation #BuildInPublic

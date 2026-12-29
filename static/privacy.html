@@ -14,7 +14,7 @@
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="TradeDesk AI Pro home">
       <img src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-text"><strong>TradeDesk AI Pro</strong><small>ITSM analytics · AI triage</small></span>
+      <span class="brand-text"><strong>TradeDesk AI Pro</strong><small>Missed calls → booked jobs</small></span>
     </a>
     <div class="top-actions"><a class="btn btn-ghost" href="/">Back to app</a></div>
   </div>
@@ -24,18 +24,27 @@
     <img src="/logo.svg" alt="TradeDesk AI Pro logo" width="64" height="64">
     <p class="eyebrow">Security &amp; Resilience</p>
     <h1>Privacy</h1>
-    <p>TradeDesk AI Pro is a demo. Bundled analytics use labelled synthetic sample data
-    in licensed Kaggle dataset schemas; no Kaggle rows, real customers or personal
-    data are included.</p>
+    <p>TradeDesk AI Pro helps UK trades businesses capture missed calls, reply
+    quickly and manage bookings. This page explains what is stored and why.</p>
     <ul>
-      <li>Saved tickets are visible only to their creator or an admin/agent.</li>
-      <li>Public statistics are aggregate counts only. The audit trail is admin/agent only.</li>
-      <li>Phone numbers, bank details, passwords and codes are rejected and not stored.</li>
-      <li>Ticket text is scored locally; it is never sent to external AI services.</li>
-      <li>Passwords are PBKDF2-hashed; reset codes are hashed and expire in 15 minutes.</li>
-      <li>Email updates go only to the registered account email via a transactional provider.</li>
-      <li>Dataset attribution: Customer IT Support - Ticket Dataset (Tobias Bueck,
-      CC BY 4.0); ITSM Dataset (CC0); Incident Response Log (CC0).</li>
+      <li>Account data: name, email, hashed password (PBKDF2), business name/number
+      and settings. Sessions are stored hashed and can be revoked by signing out.</li>
+      <li>Lead data: job description, urgency, preferred time and — only with the
+      customer's consent — customer name, phone and email, so the business can reply
+      and book the job. Leads are visible only to the owning business or an admin/agent.</li>
+      <li>Messages sent by SMS, WhatsApp or email are logged (channel, destination,
+      status) for the business's records.</li>
+      <li>Bank details, passwords and one-time codes are rejected and never stored.
+      Lead and ticket text is scored locally; it is not sent to external AI services.</li>
+      <li>Processors, only when the operator enables them: email (Brevo or SMTP),
+      SMS/WhatsApp (Twilio or Meta), hosting and database providers.</li>
+      <li>Verification and password-reset codes are hashed and expire quickly.
+      Public statistics are aggregate counts only; the audit trail is admin/agent only.</li>
+      <li>Customers and businesses can ask the operator to access or delete their
+      data; deleting an account removes its leads, tickets and messages.</li>
+      <li>Classifier training follows licensed Kaggle dataset schemas. Attribution:
+      Customer IT Support - Ticket Dataset (Tobias Bueck, CC BY 4.0); ITSM Dataset
+      (CC0); Incident Response Log (CC0).</li>
     </ul>
     <p>© 2026 Faris Ali Javed. <a href="/">Back to TradeDesk AI Pro</a></p>
   </section>
@@ -44,7 +53,7 @@
   <div class="footer-inner">
     <img src="/logo.svg" alt="" width="30" height="30">
     <p><strong>TradeDesk AI Pro</strong> · © 2026 Faris Ali Javed ·
-    Demo — labelled sample data, no real tickets.</p>
+    Real missed-call replies by SMS, WhatsApp and email.</p>
   </div>
 </footer>
 </body>

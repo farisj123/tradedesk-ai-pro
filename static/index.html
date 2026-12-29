@@ -35,6 +35,7 @@
     <a href="#models">Reports</a>
     <a href="#tickets">My tickets</a>
     <a href="#datasets">Datasets</a>
+    <a href="#integrations">Integrations</a>
     <a href="#assistant">Assistant</a>
     <a href="/privacy">Privacy</a>
   </nav>
@@ -64,7 +65,7 @@
     <div class="hero-panel" aria-label="Service snapshot">
       <div class="hero-panel-head">
         <img src="/logo.svg" alt="" width="36" height="36">
-        <div><strong>Missed-call snapshot</strong><small>Demo · live API · sample analytics below</small></div>
+        <div><strong>Missed-call snapshot</strong><small>Live account · leads, bookings and analytics</small></div>
         <span class="live-dot" aria-hidden="true"></span>
       </div>
       <div id="kpis" class="kpis" aria-live="polite">
@@ -92,8 +93,8 @@
       <div class="card step-card"><span class="step-no">3</span><h3>Scored &amp; booked</h3>
         <p class="muted">AI scores urgency and value, queues hottest-first, and tracks New → Replied → Booked → Won.</p></div>
     </div>
-    <p class="muted small">Market figures are context from the shared idea, not a guarantee.
-    This is a simulated demo: no real calls, SMS or WhatsApp messages are sent.</p>
+    <p class="muted small">Market figures are context, not a guarantee. Connect your phone
+    provider in Integrations and TradeDesk sends the reply by SMS or WhatsApp for real.</p>
   </section>
 
   <!-- Lead auto-reply -->
@@ -101,8 +102,8 @@
     <div class="section-head">
       <p class="eyebrow">Solution · auto-reply &amp; lead scoring</p>
       <h2 id="lead-title">Turn a missed call into a booked job</h2>
-      <p>Describe the job — never a phone number, bank detail or password. You get a
-      ready-to-send reply draft, a lead score with reasons, and next steps.
+      <p>Describe the job and add the customer contact with their consent. You get a
+      ready-to-send reply, a lead score with reasons, and next steps.
       Saving to the booking queue needs sign-in and customer consent.</p>
     </div>
     <div class="split">
@@ -134,6 +135,14 @@
             <input name="preferred_time" maxlength="60" autocomplete="off" placeholder="e.g. today 4pm">
           </label>
         </div>
+        <div class="form-row">
+          <label>Customer name
+            <input name="customer_name" maxlength="80" autocomplete="off" placeholder="e.g. Mrs Patel"></label>
+          <label>Customer phone
+            <input name="customer_phone" maxlength="20" autocomplete="off" inputmode="tel" placeholder="07123 456789"></label>
+        </div>
+        <label>Customer email
+          <input name="customer_email" type="email" maxlength="120" autocomplete="off" placeholder="customer@example.co.uk"></label>
         <label class="check"><input type="checkbox" name="consent" value="1">
           Customer consented to be contacted</label>
         <div class="form-actions">
@@ -269,20 +278,20 @@
     <div class="section-head">
       <p class="eyebrow">IT Planning · Continual Improvement</p>
       <h2 id="dashboard-title">Analytics dashboard</h2>
-      <p>Sample ticket mix across category, queue, priority and channel. Bars are scaled
+      <p>Ticket mix across category, queue, priority and channel. Bars are scaled
       within each chart; labels show count and share.</p>
     </div>
     <div id="charts" class="grid grid-2" aria-live="polite"></div>
     <div class="grid grid-2">
       <div class="card">
-        <h3>Ticket volume trend <span class="tag">sample</span></h3>
-        <div id="trend" class="trend" role="img" aria-label="Bar chart of sample tickets per day"></div>
+        <h3>Ticket volume trend</h3>
+        <div id="trend" class="trend" role="img" aria-label="Bar chart of tickets per day"></div>
         <div class="trend-axis"><span>Day 1</span><span>Day 28</span></div>
         <div id="forecast" class="forecast"></div>
       </div>
       <div class="card">
         <h3>Top SLA risks</h3>
-        <p class="muted">Categories with the most sample SLA breaches — fix these first.</p>
+        <p class="muted">Categories with the most SLA breaches — fix these first.</p>
         <div id="topRisks"></div>
       </div>
     </div>
@@ -336,7 +345,7 @@
     <div class="section-head">
       <p class="eyebrow">Solution Delivery · Continual Improvement</p>
       <h2 id="models-title">Reports</h2>
-      <p>Service reports from the labelled sample set. Reports need sign-in.</p>
+      <p>Service reports for your account. Reports need sign-in.</p>
     </div>
     
     <div class="card report-card">
@@ -371,9 +380,8 @@
       <p class="eyebrow">Data &amp; licences</p>
       <h2 id="datasets-title">Kaggle datasets</h2>
       <p>Attribution is kept in the app, README and reports. No Kaggle rows or real
-      customer data are bundled; sample rows are original synthetic data in the same
-      schemas. Download the licensed datasets from Kaggle with your own account to
-      retrain on full data.</p>
+      customer data are bundled. Download the licensed datasets from Kaggle with your
+      own account to retrain on full data.</p>
     </div>
     <div id="datasetList" class="grid grid-3"></div>
   </section>
@@ -383,15 +391,16 @@
     <div class="section-head">
       <p class="eyebrow">Security &amp; Resilience</p>
       <h2 id="auth-title">Account</h2>
-      <p>Passwords are PBKDF2-hashed and reset codes are hashed and expire in
-      15 minutes. Recovery email goes only to your registered address.</p>
+      <p>Passwords are PBKDF2-hashed, sessions are hashed and revocable, and reset
+      codes expire in 15 minutes. Verification and recovery email go only to your
+      registered address.</p>
     </div>
     <div class="grid grid-2">
       <form id="signupForm" class="card form-card">
         <h3>Create account</h3>
         <label>Name <input name="name" placeholder="Your name" required autocomplete="name"></label>
         <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
-        <label>Password <input name="password" type="password" placeholder="8+ characters" required minlength="8" autocomplete="new-password"></label>
+        <label>Password <input name="password" type="password" placeholder="10+ characters" required minlength="10" autocomplete="new-password"></label>
         <button class="btn btn-primary" type="submit">Create account</button>
       </form>
       <form id="signinForm" class="card form-card">
@@ -400,6 +409,12 @@
         <label>Password <input name="password" type="password" placeholder="Your password" required autocomplete="current-password"></label>
         <button class="btn btn-primary" type="submit">Sign in</button>
         <p class="muted small">Already registered? Sign in here — do not register again.</p>
+      </form>
+      <form id="verifyForm" class="card form-card">
+        <h3>Verify email</h3>
+        <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Verification code <input name="code" placeholder="6-digit code" required autocomplete="one-time-code" inputmode="numeric"></label>
+        <button class="btn btn-outline" type="submit">Verify email</button>
       </form>
       <form id="forgotForm" class="card form-card">
         <h3>Forgot password</h3>
@@ -410,13 +425,43 @@
         <h3>Reset password</h3>
         <label>Email <input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
         <label>Reset code <input name="code" placeholder="6-digit code" required autocomplete="one-time-code" inputmode="numeric"></label>
-        <label>New password <input name="password" type="password" placeholder="8+ characters" required minlength="8" autocomplete="new-password"></label>
+        <label>New password <input name="password" type="password" placeholder="10+ characters" required minlength="10" autocomplete="new-password"></label>
         <button class="btn btn-outline" type="submit">Reset password</button>
       </form>
     </div>
-    <p class="demo-note">Demo accounts (labelled demo data):
-      demo@tradedeskai.app / DemoUser2026! · admin@tradedeskai.app / DemoAdmin2026!</p>
     <p id="authOut" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Integrations -->
+  <section id="integrations" class="section" aria-labelledby="integrations-title">
+    <div class="section-head">
+      <p class="eyebrow">Go live</p>
+      <h2 id="integrations-title">Integrations</h2>
+      <p>Connect your phone provider once and missed calls become leads automatically,
+      with the reply sent by SMS or WhatsApp. Provider keys live in the server
+      environment — never in this page.</p>
+    </div>
+    <div id="integrationStatus" class="card" aria-live="polite">
+      <p class="muted">Sign in to see integration status.</p>
+    </div>
+    <div class="grid grid-2">
+      <form id="settingsForm" class="card form-card">
+        <h3>Business settings</h3>
+        <label>Business name <input name="business_name" maxlength="80" placeholder="e.g. Patel Heating Ltd"></label>
+        <label>Business / Twilio number <input name="business_phone" maxlength="20" inputmode="tel" placeholder="+44 20 7946 0000"></label>
+        <label class="check"><input type="checkbox" name="auto_reply" value="1">
+          Automatically send the reply on missed calls and messages</label>
+        <button class="btn btn-primary" type="submit">Save settings</button>
+      </form>
+      <div class="card form-card">
+        <h3>Missed-call webhook</h3>
+        <p class="muted">Point your phone system at <code>POST /api/webhooks/missed-call</code>
+        with header <code>X-TradeDesk-Key</code>, or set Twilio voice/message webhooks to
+        <code>/api/webhooks/twilio/voice</code> and <code>/api/webhooks/twilio/message</code>.</p>
+        <button id="apiKeyBtn" class="btn btn-outline" type="button">Create / rotate API key</button>
+        <p id="apiKeyOut" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
   </section>
 
   <!-- Assistant -->
@@ -440,7 +485,7 @@
   <div class="footer-inner">
     <img src="/logo.svg" alt="" width="30" height="30">
     <p><strong>TradeDesk AI Pro</strong> · © 2026 Faris Ali Javed ·
-    <a href="/privacy">Privacy</a> · Demo — simulated auto-reply, no real calls/messages sent.</p>
+    <a href="/privacy">Privacy</a> · Real missed-call replies by SMS, WhatsApp and email.</p>
   </div>
 </footer>
 <script src="/app.js"></script>

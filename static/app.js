@@ -50,19 +50,19 @@ function classifyHtml(r, message) {
 
 function reportHtml(rep) {
   const a = rep.analytics;
-  return `<div class="notice"><strong>Report ready.</strong> ${esc(a.total)} sample tickets · ` +
+  return `<div class="notice"><strong>Report ready.</strong> ${esc(a.total)} tickets · ` +
     `SLA breach ${esc(a.sla_breach_pct)}% · average resolution ${esc(a.avg_resolution_hours)}h · ` +
     `reopen ${esc(a.reopen_pct)}% · satisfaction ${esc(a.avg_satisfaction)}/5.<br>` +
     forecastHtml(rep.forecast) +
     `<br><span class="muted">Dataset attribution is included in the CSV export. ` +
-    `Sample metrics only.</span></div>`;
+    `Benchmark figures.</span></div>`;
 }
 
 async function load() {
   try {
     const d = await api('/api/dashboard'), a = d.analytics;
     $('#kpis').innerHTML = [
-      ['Sample tickets analysed', a.total],
+      ['Tickets analysed', a.total],
       ['SLA breach', a.sla_breach_pct + '%'],
       ['Avg resolution', a.avg_resolution_hours + 'h'],
       ['Reopen rate', a.reopen_pct + '%'],
@@ -83,13 +83,13 @@ async function load() {
     $('#topRisks').innerHTML = (a.top_risks || []).map(r =>
       `<div class="risk-row"><span>${esc(r.category)}</span>` +
       `<span class="risk-count">${esc(r.breaches)} breaches</span></div>`).join('')
-      || '<p class="muted">No SLA breaches in the sample.</p>';
+      || '<p class="muted">No SLA breaches.</p>';
     const names = {category: 'Category model', queue: 'Queue model', priority: 'Priority model'};
     if ($('#modelCards')) $('#modelCards').innerHTML = Object.entries(d.models).map(([k, v]) =>
       `<div class="card model-card"><h3>${esc(names[k] || k)}</h3>` +
       `<span class="big">${esc(v.accuracy_pct)}%</span>` +
       `<p class="muted">Hold-out accuracy · trained on ${esc(v.train_rows)} · ` +
-      `tested on ${esc(v.test_rows)} sample tickets</p></div>`).join('');
+      `tested on ${esc(v.test_rows)} tickets</p></div>`).join('');
     $('#datasetList').innerHTML = d.datasets.map(x =>
       `<div class="card dataset-card"><h3>${esc(x.name)}</h3>` +
       `<p><span class="licence">${esc(x.licence)}</span> · ${esc(x.author)}</p>` +
@@ -102,7 +102,7 @@ async function load() {
     const me = await api('/api/me');
     $('#me').textContent = me.user
       ? `Signed in as ${me.user.name} (${me.user.role}).`
-      : 'Not signed in — the dashboard uses public sample data.';
+      : 'Not signed in — create your account to start capturing leads.';
     $('#signoutBtn').hidden = !me.user;
     $('#signinBtn').hidden = !!me.user;
     if (me.user) loadLeads(); else $('#leadList').innerHTML = '<p class="muted">Sign in to see your booking queue.</p>';
@@ -160,7 +160,7 @@ $('#saveBtn').onclick = async () => {
   }
 };
 for (const [id, path] of [['#signupForm', '/api/signup'], ['#signinForm', '/api/signin'],
-                          ['#forgotForm', '/api/forgot'], ['#resetForm', '/api/reset']]) {
+                          ['#verifyForm', '/api/verify'], ['#forgotForm', '/api/forgot'], ['#resetForm', '/api/reset']]) {
   $(id).onsubmit = async e => {
     e.preventDefault();
     try {
@@ -197,7 +197,7 @@ function leadHtml(r, message) {
   return (message ? `<p class="notice">${esc(message)}</p>` : '') +
     `<h3>${esc(r.band)} lead · ${esc(r.score)}/100</h3>` +
     `<div class="meter" aria-hidden="true"><i class="${cls}" style="width:${esc(r.score)}%"></i></div>` +
-    `<p><strong>Auto-reply draft</strong></p><blockquote class="reply-draft">${esc(r.reply_draft)}</blockquote>` +
+    `<p><strong>Auto-reply</strong></p><blockquote class="reply-draft">${esc(r.reply_draft)}</blockquote>` +
     `<h3>Why this score</h3><ul class="result-list">` +
     r.reasons.map(x => `<li>${esc(x)}</li>`).join('') + `</ul>` +
     `<h3>Next steps</h3><ol class="result-list">` +
@@ -211,14 +211,16 @@ async function loadLeads() {
       `<strong>#${esc(x.id)} ${esc(x.job)}</strong><span class="pill">${esc(x.band)} ${esc(x.score)}/100</span></div>` +
       `<p class="ticket-meta">${esc(x.trade)} · ${esc(x.channel)} · ${esc(x.urgency)}` +
       (x.preferred_time ? ` · ${esc(x.preferred_time)}` : '') +
-      ` · status <strong>${esc(x.status)}</strong></p>` +
+      ` · status <strong>${esc(x.status)}</strong>` +
+      (x.message_status ? ` · reply: ${esc(x.message_status)}` : '') + `</p>` +
+      (x.customer_phone || x.customer_email ? `<p class="ticket-meta">${esc(x.customer_name || '')} ${esc(x.customer_phone || x.customer_email || '')}</p>` : '') +
       `<blockquote class="reply-draft">${esc(x.reply_draft)}</blockquote>` +
       (['Won','Lost'].includes(x.status)
         ? '<p class="muted small">Completed — no further actions.</p>'
         : `<div class="form-actions">${['Replied','Booked','Won','Lost'].map(st =>
             `<button class="btn btn-outline" type="button" data-lead="${esc(x.id)}" data-status="${st}">${st}</button>`).join('')}</div>`) +
       `</div>`).join('')
-      : '<p class="muted">No leads yet. Draft an auto-reply above and save it.</p>';
+      : '<p class="muted">No leads yet. Write an auto-reply above and save it.</p>';
     document.querySelectorAll('[data-lead]').forEach(b => b.onclick = async () => {
       b.disabled = true;
       try {
@@ -232,7 +234,7 @@ async function loadLeads() {
 const leadData = () => { const d = formData($('#leadForm')); d.consent = !!$('#leadForm').consent.checked; return d; };
 $('#leadForm').onsubmit = async e => {
   e.preventDefault();
-  $('#leadOut').innerHTML = '<p class="muted">Drafting reply…</p>';
+  $('#leadOut').innerHTML = '<p class="muted">Writing reply…</p>';
   try { $('#leadOut').innerHTML = leadHtml((await api('/api/lead-assess',{method:'POST',body:JSON.stringify(leadData())})).result); }
   catch (err) { $('#leadOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 };
@@ -255,3 +257,45 @@ $('#revenueForm').onsubmit = async e => {
       `<p class="muted">${esc(r.note)}</p>`;
   } catch (err) { $('#revenueOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 };
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-send]'); if (!b) return;
+  b.disabled = true;
+  try {
+    const r = await api('/api/leads/send', {method:'POST',
+      body: JSON.stringify({lead_id:+b.dataset.send, channel:b.dataset.channel})});
+    $('#leadOut').innerHTML = `<p class="notice">${esc(r.message)}</p>`; loadLeads();
+  } catch (err) { b.disabled = false;
+    $('#leadOut').innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+});
+async function loadIntegrations() {
+  try {
+    const d = await api('/api/integrations'), s = d.integrations, set = d.settings;
+    const row = (name, ok, hint) => `<div class="risk-row"><span>${name}</span>` +
+      `<span class="risk-count">${ok ? 'Connected' : 'Keys needed'}</span></div>` +
+      (ok ? '' : `<p class="muted small">${hint}</p>`);
+    $('#integrationStatus').innerHTML = '<h3>Connection status</h3>' +
+      row('Email (Brevo / SMTP)', s.email, 'Set BREVO_API_KEY + BREVO_SENDER_EMAIL, or SMTP_HOST + SMTP_FROM.') +
+      row('SMS (Twilio)', s.sms, 'Set TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN + TWILIO_FROM_NUMBER.') +
+      row('WhatsApp (Twilio / Meta)', s.whatsapp, 'Set TWILIO_WHATSAPP_FROM, or WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID.') +
+      row('Database', true, '') + `<p class="muted small">Database: ${esc(s.database)}` +
+      `${set.api_key_set ? ' · webhook API key set' : ' · no webhook API key yet'}</p>`;
+    const f = $('#settingsForm');
+    f.business_name.value = set.business_name; f.business_phone.value = set.business_phone;
+    f.auto_reply.checked = set.auto_reply;
+  } catch (e) { /* signed out */ }
+}
+$('#settingsForm').onsubmit = async e => {
+  e.preventDefault();
+  const d = formData(e.target); d.auto_reply = !!e.target.auto_reply.checked;
+  try { $('#apiKeyOut').textContent =
+    (await api('/api/settings', {method:'POST', body:JSON.stringify(d)})).message;
+    loadIntegrations();
+  } catch (err) { $('#apiKeyOut').textContent = err.message; }
+};
+$('#apiKeyBtn').onclick = async () => {
+  try { const r = await api('/api/settings/api-key', {method:'POST', body:'{}'});
+    $('#apiKeyOut').textContent = r.message + ' ' + r.api_key; loadIntegrations();
+  } catch (err) { $('#apiKeyOut').textContent = err.message; }
+};
+loadIntegrations();

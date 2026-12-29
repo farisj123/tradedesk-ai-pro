@@ -1,22 +1,33 @@
-# Deploy TradeDesk AI Pro (Render, free)
+# Deploy TradeDesk AI Pro (production)
 
-1. Render dashboard → New → Blueprint → connect GitHub repo
-   `farisj123/tradedesk-ai-pro`. Render reads `render.yaml`
-   (free web service, Python, start `python app.py`, health `/api/health`).
-2. Set environment variables in Render (never commit values):
-   - `ADMIN_EMAILS` — Faris's two admin emails, comma-separated
-   - `BREVO_API_KEY` — copy from an existing project service
-   - `BREVO_SENDER_EMAIL` — verified Brevo sender
-   - `SECURE_COOKIES=1` and `PYTHON_VERSION=3.12.7` are already in `render.yaml`
-3. Deploy, wait for the service to go live, then live-test as a user:
-   homepage, logo header/footer/favicon, sign-up, sign-in,
-   already-registered message, forgot-password code to the registered
-   email, dashboard, classify & save a ticket, CSV report, privacy page,
-   mobile width. Fix and retest before any LinkedIn showcase.
-4. Presentation: `tradedesk-ai-pro-presentation.pptx` (8 slides, with logo
-   branding) is kept with the project files; `PRESENTATION.md` is the
-   outline in this repo.
+1. **Database (do this first):** create a PostgreSQL database (Render
+   Postgres, Neon or Supabase) and set `DATABASE_URL` on the web service.
+   Without it the app falls back to SQLite, which free hosts wipe on
+   redeploy — accounts and leads would be lost.
+2. **Web service:** Render → New → Blueprint → connect
+   `farisj123/tradedesk-ai-pro`. `render.yaml` installs `requirements.txt`,
+   starts `python app.py`, health-checks `/api/health`.
+3. **Environment keys** (Render dashboard, never commit values — see
+   `.env.example`): `ADMIN_EMAILS`, `PUBLIC_BASE_URL`,
+   `REQUIRE_EMAIL_VERIFICATION=1`, email keys (`BREVO_API_KEY` +
+   `BREVO_SENDER_EMAIL`, or SMTP), and messaging keys when ready
+   (`TWILIO_*` and/or `WHATSAPP_*`).
+4. **Phone number:** buy a UK Twilio number. Set its voice webhook to
+   `https://tradedesk-ai-pro.onrender.com/api/webhooks/twilio/voice` and
+   messaging webhook to `.../api/webhooks/twilio/message`. In the app's
+   Integrations section, save that number as your business number and turn
+   on auto-reply. Forward your mobile's missed calls to the Twilio number,
+   or publish the Twilio number as your business line.
+5. **WhatsApp:** either enable WhatsApp on the Twilio number, or create a
+   Meta WhatsApp Cloud app and set `WHATSAPP_TOKEN` +
+   `WHATSAPP_PHONE_NUMBER_ID` (template approval may be needed for
+   business-initiated messages outside the 24-hour window).
+6. **Live-test as a user:** sign up, verify email code, sign in,
+   already-registered message, forgot-password code, save a lead with your
+   own phone, Send SMS/WhatsApp, call the business number and let it ring
+   out, check the lead + auto-reply arrive, privacy page, mobile width.
+   Fix and retest before any LinkedIn showcase.
 
-Honest limits: demo on labelled synthetic sample data in licensed Kaggle
-schemas; no live ITSM/ServiceNow integration; free Render SQLite can
-reset on redeploy/restart. © 2026 Faris Ali Javed.
+Until the messaging keys and a phone number are configured, replies are
+written and queued but cannot be sent — the app says so honestly
+(`not_configured`) instead of pretending. © 2026 Faris Ali Javed.
