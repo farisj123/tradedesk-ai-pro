@@ -1,0 +1,1 @@
+<resources><style name="Theme.TradeDesk" parent="android:Theme.Material.Light.NoActionBar"><item name="android:colorPrimary">@color/navy</item><item name="android:colorAccent">@color/orange</item><item name="android:windowBackground">@color/bg</item><item name="android:statusBarColor">@color/navy</item></style></resources>
