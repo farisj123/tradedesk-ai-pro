@@ -1,11 +1,16 @@
-# TradeDesk AI Pro — 8-slide presentation outline
-1. Title: TradeDesk AI Pro — Kaggle IT helpdesk analytics (logo)
-2. Problem: tickets arrive faster than teams can triage; SLA risk is hidden
-3. Datasets: licensed Kaggle schemas (CC BY 4.0 attribution + CC0), licensed schemas, attribution kept
-4. Dashboard: KPIs, category/queue/priority/channel, trend, forecast
-5. Models: category/queue/priority classifiers, confidence, hold-out benchmark metrics
-6. Classify & save: SLA risk, routing, status flow, reports CSV/JSON
-7. Privacy/security: local scoring, sensitive-data rejection, creator/admin-only, audit
-8. Honest limits & roadmap: retrain on full licensed Kaggle export, live ITSM integration
+# TradeDesk AI Pro — Professional Presentation (10 slides)
 
-- Trades redesign: problem/solution hero, auto-reply draft, lead score, booking queue, revenue calculator, model focus removed from UI.
+1. Title: TradeDesk AI Pro — Never lose a job to a missed call (Faris Ali Javed, MSc IT Merit, ITIL Foundation v5)
+2. Problem: trades on site miss calls; customers ring the next number; lost jobs/revenue
+3. Solution 1-2-3: missed call → instant auto-reply → scored, queued hottest-first, booked
+4. What it does: auto-reply + lead score 0–100, booking queue New→Replied→Booked→Won/Lost, revenue calculator, trades assistant, reports
+5. Real backend/APIs: verified sign-up, PostgreSQL, Brevo/SMTP email, Twilio/Meta WhatsApp APIs, missed-call webhooks; no fake sending until keys connected
+6. ITSM structure: IT Planning, Solution Delivery, IT Operations, Security & Resilience, Continual Improvement
+7. Privacy/security: consent-only contact storage, owner-only leads, admin-only audit, aggregate stats, sensitive-data rejection
+8. Future goals (3 months): live Twilio UK number + WhatsApp, persistent Postgres + custom domain, calendar sync/reminders, pilot with UK trades firms
+9. Future goals (6–12 months): quote/invoice follow-up, review requests, team/multi-branch accounts, AI call summaries, payments/subscriptions, mobile app
+10. Vision: help every small UK trades firm answer every customer, every time — live + GitHub links
+
+Presentation file: tradedesk-ai-pro-presentation.pptx (10 slides, © 2026 Faris Ali Javed)
+Live: https://tradedesk-ai-pro.onrender.com
+GitHub: https://github.com/farisj123/tradedesk-ai-pro
